@@ -10,13 +10,9 @@
 *.out
 *.exe
 unit_test
-env/
 
 # Nodejs
 node_modules/
-.env
-*.env
-*.env.local
 ## ElectronJS
 dist/
 
