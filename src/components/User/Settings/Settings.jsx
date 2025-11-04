@@ -1,0 +1,226 @@
+// ⡴⠒⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠉⠳⡆⠀
+// ⣇⠰⠉⢙⡄⠀⠀⣴⠖⢦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣆⠁⠙⡆
+// ⠘⡇⢠⠞⠉⠙⣾⠃⢀⡼⠀⠀⠀⠀⠀⠀⠀⢀⣼⡀⠄⢷⣄⣀⠀⠀⠀⠀⠀⠀⠀⠰⠒⠲⡄⠀⣏⣆⣀⡍
+// ⠀⢠⡏⠀⡤⠒⠃⠀⡜⠀⠀⠀⠀⠀⢀⣴⠾⠛⡁⠀⠀⢀⣈⡉⠙⠳⣤⡀⠀⠀⠀⠘⣆⠀⣇⡼⢋⠀⠀⢱
+// ⠀⠘⣇⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⡴⢋⡣⠊⡩⠋⠀⠀⠀⠣⡉⠲⣄⠀⠙⢆⠀⠀⠀⣸⠀⢉⠀⢀⠿⠀⢸
+// ⠀⠀⠸⡄⠀⠈⢳⣄⡇⠀⠀⢀⡞⠀⠈⠀⢀⣴⣾⣿⣿⣿⣿⣦⡀⠀⠀⠀⠈⢧⠀⠀⢳⣰⠁⠀⠀⠀⣠⠃
+// ⠀⠀⠀⠘⢄⣀⣸⠃⠀⠀⠀⡸⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠈⣇⠀⠀⠙⢄⣀⠤⠚⠁⠀
+// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⢹⠀⠀⠀⠀⠀⠀⠀⠀⠀
+// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⢘⠀⠀⠀⠀⠀⠀⠀⠀⠀
+// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⢰⣿⣿⣿⡿⠛⠁⠀⠉⠛⢿⣿⣿⣿⣧⠀⠀⣼⠀⠀⠀⠀⠀⠀⠀⠀⠀
+// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡀⣸⣿⣿⠟⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⡀⢀⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀
+// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡇⠹⠿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⡿⠁⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣤⣞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢢⣀⣠⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠲⢤⣀⣀⠀⢀⣀⣀⠤⠒⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+//              Faut refactoriser shallah
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../../context/AuthContext";
+
+const Settings = () => {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const [notifications, setNotifications] = useState(true);
+  const [emailNotifications, setEmailNotifications] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+  const [autoSave, setAutoSave] = useState(true);
+
+  const handleLogout = async (e) => {
+    e.preventDefault();
+    try {
+      await logout();
+      console.log("Déconnexion réussie");
+      navigate("/");
+    } catch (err) {
+      console.log("Erreur de déconnexion : ", err);
+    }
+  };
+
+  const Section = ({ title, children, delay = "0.1s" }) => (
+    <div
+      className="mb-8 opacity-0 animate-[slideIn_0.4s_ease-out_forwards]"
+      style={{ animationDelay: delay }}
+    >
+      <div className="mb-3 px-2">
+        <h2 className="text-[22px] font-semibold text-neutral-800">{title}</h2>
+      </div>
+      <div className="relative rounded-2xl border border-neutral-200 bg-white shadow-sm">
+        {children}
+      </div>
+    </div>
+  );
+
+  const Divider = () => (
+    <div className="mx-5 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent" />
+  );
+
+  const Toggle = ({ checked, onChange }) => (
+    <label className="relative inline-block w-[51px] h-[31px]">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+        className="peer sr-only"
+      />
+      <span className="absolute inset-0 cursor-pointer rounded-full bg-[#e5e5ea] transition-all duration-300 ease-in-out peer-checked:bg-[#34c759]" />
+      <span className="absolute left-[2px] bottom-[2px] h-[27px] w-[27px] rounded-full bg-white shadow-md transition-transform duration-300 ease-in-out peer-checked:translate-x-[20px]" />
+    </label>
+  );
+
+  const Item = ({ icon, label, value, description, action, danger, onClick }) => {
+    const [pressed, setPressed] = useState(false);
+
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        onMouseDown={() => setPressed(true)}
+        onMouseUp={() => setPressed(false)}
+        onMouseLeave={() => setPressed(false)}
+        className={`w-full flex items-center gap-4 px-5 py-4 text-left transition-transform duration-150 ${
+          onClick ? "hover:bg-neutral-50 cursor-pointer" : ""
+        } ${danger ? "text-red-600" : "text-neutral-800"}`}
+        style={{
+          transform: pressed ? "scale(0.98)" : "scale(1)",
+        }}
+      >
+    <div
+    className={`flex h-10 w-10 min-w-[40px] items-center justify-center rounded-xl text-white/90 ${
+        danger
+        ? "bg-gradient-to-br from-[#ff3b30] to-[#d32f2f]"
+        : "bg-gradient-to-br from-[#007aff] to-[#0051d5]"
+    } shadow-md`}
+    >
+    {icon}
+    </div>
+
+        <div className="flex-1 min-w-0">
+          <div className={`text-[17px] font-medium ${danger ? "text-[#ff3b30]" : ""}`}>
+            {label}
+          </div>
+          {value && (
+            <div className="text-[15px] text-neutral-500 truncate">{value}</div>
+          )}
+          {description && (
+            <div className="text-[14px] text-neutral-500 mt-[2px]">
+              {description}
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center text-neutral-400">{action}</div>
+      </button>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-[#f9fafb] to-[#eef2f6] py-10 px-5 font-sans text-neutral-800">
+      <div className="max-w-3xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <h1 className="pt-12 text-[42px] font-bold text-neutral-900 tracking-tight">
+            Paramètres
+          </h1>
+          <p className="text-[17px] text-neutral-500">
+            Gérez vos préférences et votre compte
+          </p>
+        </div>
+
+        {/* Section Profil */}
+        <Section title="Profil" delay="0.1s">
+          <Item
+            icon={<i className="fa-regular fa-user text-red text-lg" />}
+            label="Nom d'utilisateur"
+            value={user?.email || "Non connecté"}
+          />
+          <Divider />
+          <Item
+            icon={<i className="fa-regular fa-envelope text-white text-lg" />}
+            label="Email"
+            value={user?.email || "Non configuré"}
+          />
+        </Section>
+
+        {/* Notifications */}
+        <Section title="Notifications" delay="0.2s">
+          <Item
+            icon={<i className="fa-regular fa-bell text-white text-lg" />}
+            label="Notifications push"
+            description="Recevoir des notifications sur votre appareil"
+            action={
+              <Toggle
+                checked={notifications}
+                onChange={(e) => setNotifications(e.target.checked)}
+              />
+            }
+          />
+          <Divider />
+          <Item
+            icon={<i className="fa-regular fa-envelope-open text-white text-lg" />}
+            label="Notifications par email"
+            description="Recevoir des mises à jour par email"
+            action={
+              <Toggle
+                checked={emailNotifications}
+                onChange={(e) => setEmailNotifications(e.target.checked)}
+              />
+            }
+          />
+        </Section>
+
+        {/* Apparence */}
+        <Section title="Apparence" delay="0.3s">
+          <Item
+            icon={<i className="fa-regular fa-sun text-white text-lg" />}
+            label="Mode clair"
+            description="Thème par défaut (lumineux)"
+            action={
+              <Toggle
+                checked={darkMode}
+                onChange={(e) => setDarkMode(e.target.checked)}
+              />
+            }
+          />
+          <Divider />
+          <Item
+            icon={<i className="fa-regular fa-floppy-disk text-white text-lg" />}
+            label="Sauvegarde automatique"
+            description="Sauvegarder automatiquement vos modifications"
+            action={
+              <Toggle
+                checked={autoSave}
+                onChange={(e) => setAutoSave(e.target.checked)}
+              />
+            }
+          />
+        </Section>
+
+        {/* Compte */}
+        <Section title="Compte" delay="0.4s">
+          <Item
+            icon={<i className="fa-solid fa-key text-white text-lg" />}
+            label="Changer le mot de passe"
+            onClick={() => console.log("changer mot de passe")}
+          />
+          <Divider />
+          <Item
+            icon={<i className="fa-solid fa-right-from-bracket text-white text-lg" />}
+            label="Se déconnecter"
+            danger
+            onClick={handleLogout}
+          />
+        </Section>
+
+        {/* Footer */}
+        <div className="text-center mt-10 text-neutral-500 text-sm">
+          <p>eTodo Version 1.0.0</p>
+          <p>© 2024 Tous droits réservés</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Settings;
