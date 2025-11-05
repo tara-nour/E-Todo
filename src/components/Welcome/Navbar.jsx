@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ListElement from "./ListElement";
-import { useAuth } from "../../context/AuthContext"
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
-    const [menuOpen, setMenuOpen] = useState(false);  
-    const { isLoggedIn } = useAuth();
+    const [menuOpen, setMenuOpen] = useState(false);
     
     useEffect(() => {
         const handleScroll = () => {
@@ -39,19 +37,9 @@ const Navbar = () => {
 
         <ul className="nav-menu hidden md:flex gap-8 list-none m-0 p-0 items-center">
           <ListElement to="/board">Demo</ListElement>
+          <ListElement to="/dashboard">Dashboard</ListElement>
           <ListElement to="/login">Login</ListElement>
           <ListElement to="/register">Register</ListElement>
-            <ListElement to="/dashboard">Dashboard</ListElement>
-
-            {isLoggedIn && (
-                <Link to = "/settings">
-                <li className="flex items-center">
-                    <div className="relative inline-flex items-center justify-center w-6 h-6 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
-                    <span className="font-medium text-xs text-gray-600 dark:text-gray-300">JL</span>
-                    </div>
-                </li>
-            </Link>
-            )}
         </ul>
 
         <div

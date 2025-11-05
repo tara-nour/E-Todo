@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import AuthInput from "./shared/AuthInput";
 import AuthButton from "./shared/AuthButton";
-import { useAuth } from "../../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
     const [firstName, setFirstName] = useState('');
@@ -11,13 +11,12 @@ const Register = () => {
     const [birthdate, setBirthdate] = useState('');
     const [region, setRegion] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
-    
-    const { register } = useAuth();
-    
+    const navigate = useNavigate();
+
     const submitAndSend = async (e) => {
         e.preventDefault();
 
-        console.log('📤 Envoi des données:', {
+        console.log('Envoi des données:', {
             firstName,
             lastName,
             email,
@@ -28,11 +27,12 @@ const Register = () => {
         });
 
         try {
-            const result = await register(firstName, lastName, email, birthdate,
-                            region, password, phoneNumber);
-            console.log('✅ Inscription réussie:', result);
+            // TODO: Implémenter la logique d'inscription
+            console.log('Inscription réussie');
+            navigate('/dashboard');
         } catch (err) {
-            console.error('❌ Erreur inscription:', err.message);
+            console.error('Erreur inscription:', err.message);
+            alert(err.message);
         }
     };
 

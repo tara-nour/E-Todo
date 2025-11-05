@@ -2,7 +2,7 @@ import React from "react";
 
 const Welcome = () => {
     return (
-        <div className="bg-white font-['SF_Pro'] antialiased">
+        <div className="bg-white font-['SF_Pro'] antialiased overflow-hidden">
             {/* Hero Section - Ultra Minimal */}
             <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
                 <div className="relative z-10 max-w-[980px] mx-auto px-6 text-center py-32">
@@ -21,6 +21,17 @@ const Welcome = () => {
                             Get started →
                         </a>
                     </div>
+                </div>
+
+                {/* Scroll Down Button */}
+                <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+                    <button
+                        onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
+                        className="w-9 h-14 rounded-full border-2 border-gray-400 flex items-start justify-center pt-2 hover:border-gray-600 transition-colors group"
+                        aria-label="Scroll down"
+                    >
+                        <div className="w-1 h-2 bg-gray-400 rounded-full animate-scrollDown group-hover:bg-gray-600"></div>
+                    </button>
                 </div>
             </section>
 
@@ -174,8 +185,41 @@ const Welcome = () => {
                     }
                 }
 
+                @keyframes scrollDown {
+                    0% {
+                        opacity: 0;
+                        transform: translateY(0);
+                    }
+                    40% {
+                        opacity: 1;
+                    }
+                    80% {
+                        opacity: 0;
+                        transform: translateY(12px);
+                    }
+                    100% {
+                        opacity: 0;
+                        transform: translateY(0);
+                    }
+                }
+
                 .animate-fadeIn {
                     animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+
+                .animate-scrollDown {
+                    animation: scrollDown 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+                }
+
+                /* Hide scrollbar for Chrome, Safari and Opera */
+                ::-webkit-scrollbar {
+                    display: none;
+                }
+
+                /* Hide scrollbar for IE, Edge and Firefox */
+                * {
+                    -ms-overflow-style: none;  /* IE and Edge */
+                    scrollbar-width: none;  /* Firefox */
                 }
             `}</style>
         </div>

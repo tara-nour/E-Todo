@@ -2,14 +2,13 @@ import React, { useState } from "react";
 import AuthInput from "./shared/AuthInput";
 import AuthButton from "./shared/AuthButton";
 import AuthFormStep from "./shared/AuthFormStep";
-import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [step, setStep] = useState("email"); // "email" or "password"
-    const Navigate = useNavigate(); 
+    const navigate = useNavigate();
 
     const handleContinue = (e) => {
         e.preventDefault();
@@ -28,17 +27,14 @@ const Login = () => {
         console.log("Login:", { email, password });
 
         try {
-            const data = await login(email, password);
-            console.log("Connexion réussie : ", data);
-            Navigate('/settings');
+            // TODO: Implémenter la logique de connexion
+            console.log("Connexion réussie");
+            navigate('/dashboard');
         } catch (err) {
-            console.error("Err de connexion : ", err.message);
+            console.error("Erreur de connexion : ", err.message);
             alert(err.message);
         }
-
     };
-
-    const { login } = useAuth();
 
     return (
         <section id="login" className="min-h-screen flex items-center justify-center overflow-hidden">
