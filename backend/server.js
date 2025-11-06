@@ -1,6 +1,7 @@
 const express = require('express')
 const mysql = require('mysql2/promise')
 const app = express();
+app.use(express.json());
 //              cc cv ^^?
 // ⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⡄⠀⠀⠀⠀⠀
 // ⠀⠀⠀⠀⢀⡿⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠄⠀⠀⠀
@@ -28,9 +29,9 @@ const app = express();
 //  Ici connexion à la database de préférence en utilisant le package dotenv, pour l'instant dysfonctionnel
 const dbConfig = {
     host: 'localhost',
-    user: 'root',
-    password: 'password',
-    database: 'lenomdeladbicilol'
+    user: 'etodo_user',
+    password: 'test',
+    database: 'etodo'
 };
 
 /*
@@ -58,9 +59,59 @@ async function initDatabase() {
     }
 }
 
+async function selectUser() {
+    try {
+        const [rows] = await pool.execute('SELECT * FROM user');
+        return rows;
+    } catch (err) {
+        console.log("[!] Database error: ", err);
+        throw err;
+    }
+}
+
+app.get('/', (req, res) => {
+    res.send('hello world');
+});
+
+async function addUser(email, password, name, firstname) {
+    try {
+        const [result] = await pool.execute(
+            'INSERT INTO user (email, password, name, firstname) VALUES (?, ?, ?, ?)',
+            [email, password, name, firstname]
+        );
+        return result;
+    } catch (err) {
+        console.log("[!] Database error: ", err);
+        throw err;
+    }
+}
+
+app.post('/register', async (req, res) => {
+    try {
+        const {email, password, name, firstname} = req.body;
+        const result = await addUser(email, password, name, firstname);
+        res.json({
+            success: true,
+            userId: result.insertId,
+            message: 'User registered successfully'
+        });
+    } catch (err) {
+        res.status(500).json({ error: 'Failed to register user' });
+    }
+});
+
+app.get('/test', async (req, res) => {
+    try {
+        const users = await selectUser();
+        res.json(users);
+    } catch (err) {
+        res.status(500).json({ error: 'Database error' });
+    }
+});
+
 const PORT = 8080;
 initDatabase().then(() => {
-    app.listen(PORT, '0.0.0.0', () => {
+    app.listen(PORT, () => {
         console.log(`[*] Server running on http://localhost:${PORT}`);
     });
 })
