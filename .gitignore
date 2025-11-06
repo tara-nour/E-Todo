@@ -33,8 +33,6 @@ dist/
 *.log
 *.gcno
 *.gcda
-*.sql
-*.sqlite
 
 # OS generated files #
 ######################
