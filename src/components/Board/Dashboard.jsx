@@ -14,6 +14,12 @@ const Dashboard = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 pb-2">
                     <ProjectCard title="Projet n°1" image="./placeholder.png" linkTo="/board"/>
                     <ProjectCard title="Projet n°1" image="./trellux.png"/>
+                    <ProjectCard title="Projet n°1" image="./placeholder.png"/>
+                    <ProjectCard title="Projet n°1"/>
+                    <ProjectCard title="Projet n°1"/>
+                    <ProjectCard title="Projet n°1"/>
+                    <ProjectCard title="Projet n°1"/>
+                    <ProjectCard title="Projet n°1"/>
                     <ProjectCard title="Projet n°1"/>
                     <ProjectCard title="Projet n°1"/>
                     <ProjectCard title="Projet n°1"/>

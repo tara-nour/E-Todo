@@ -27,7 +27,6 @@ const Register = () => {
         });
 
         try {
-            // TODO: Implémenter la logique d'inscription
             console.log('Inscription réussie');
             navigate('/dashboard');
         } catch (err) {
