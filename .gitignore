@@ -33,6 +33,7 @@ dist/
 *.log
 *.gcno
 *.gcda
+.env
 
 # OS generated files #
 ######################
