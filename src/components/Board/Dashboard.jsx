@@ -1,6 +1,26 @@
+import ProjectCard from "../Card/ProjectCard";
+import AddButton from "../Buttons/AddButton"
+
 const Dashboard = () => {
-    return (    
-        <h1 className = "py-32 text-xl">dashboard</h1>
+    return (
+        <section id = "dashboard" className = "min-h-screen p-64 bg-gradient-to-b from-gray-50 to-white">
+            <div className = "max-w-7xl mx-auto -my-40 px-6">
+                <div className="flex items-center justify-between mb-8">
+                    <h1 className="text-3xl font-semibold text-gray-900 tracking-tight">Your projects</h1>
+                    <div className="scale-75 origin-right transition-transform hover:scale-[0.78] duration-200">
+                        <AddButton>Add</AddButton>
+                    </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 pb-2">
+                    <ProjectCard title="Projet n°1" image="./placeholder.png" linkTo="/board"/>
+                    <ProjectCard title="Projet n°1" image="./trellux.png"/>
+                    <ProjectCard title="Projet n°1"/>
+                    <ProjectCard title="Projet n°1"/>
+                    <ProjectCard title="Projet n°1"/>
+                    <ProjectCard title="Projet n°1"/>
+                </div>
+            </div>
+        </section>
     );
 };
 export default Dashboard;
