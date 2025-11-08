@@ -3,61 +3,28 @@ const express = require('express')
 const mysql = require('mysql2/promise')
 const app = express();
 app.use(express.json());
-//              cc cv ^^?
-// ⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⡄⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⢀⡿⣷⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠄⠀⠀⠀
-// ⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀
-// ⠀⠀⠀⢠⣿⣇⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇⠀⠀⠀
-// ⠀⠀⠀⠀⣻⣿⣿⣿⣿⡿⡿⣿⣿⣿⣿⣿⣿⣿⣿⣯⣟⣿⣿⣿⣿⣷⣭⠀⠀⠀
-// ⠀⠀⠀⠀⣻⣿⠟⠛⠉⠁⠈⠉⠻⢿⣿⣿⣿⡟⠛⠂⠉⠁⠈⠉⠁⠻⣿⠀⠀⠀
-// ⠀⠀⠀⠀⢾⠀⠀⣠⠄⠻⣆⠀⠈⠠⣻⣿⣟⠁⠀⠀⠲⠛⢦⡀⠀⠠⠁⠀⠀⠀
-// ⠀⠀⠀⠀⢱⣄⡀⠘⠀⠸⠉⠀⠀⢰⣿⣷⣿⠂⢀⠀⠓⡀⠞⠀⢀⣀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠠⣿⣷⣶⣶⣶⣾⣿⠀⠸⣿⣿⣿⣶⣿⣧⣴⣴⣶⣶⣿⡟⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣏⠇⠄⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⣾⠁⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⢺⣿⣿⣿⣿⣟⡿⠂⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠑⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣿⠀⠀⠈⠿⣿⣿⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠄⢻⣿⣿⣿⡗⠀⠀⠀⠀⠈⠀⢨⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠀⡞⠷⠿⠿⠀⠀⠀⠀⢀⣘⣤⣿⣿⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠀⠼⠉⠀⠀⠀⠀⠀⠚⢻⠿⠟⠓⠛⠂⠉⠉⠁⠀⡁⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣼⠀⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⡿⡀⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢾⠻⠌⣄⡁⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣀⣀⣀⡠⡲⠞⡁⠈⡈⣿⠀⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠘⠛⠻⢯⠟⠩⠀⠀⢠⣣⠈⠀⠀⠀⠀⠀⠀
-// ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠄⠂⣰⣧⣾⠶⠀⠀⠀⠀⠀⠀⠀
-//  Basiquement ce fichier server.js va émuler un serveur local tournant en boucle sur le port 8080 (choisit plus bas)
-//  Et qui servira à recevoir nos requetes afin d'intéragir avec la base de données.
-//  Ici connexion à la database de préférence en utilisant le package dotenv, pour l'instant dysfonctionnel
+const cors = require('cors');
+app.use(cors());
+
+
 const dbConfig = {
-    host: 'localhost',
-    user: 'etodo_user',
-    password: 'test',
-    database: 'etodo'
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
 };
 
-/*
- * Fonction asynchrone se connectant à la db et créant la ou les tables nécessaires au bon déroulement du projet
- */
-let pool;
-async function initDatabase() {
-    try {
-        pool = mysql.createPool(dbConfig); // L'équivalent de createConnection en plus moderne 
-        console.log("[*] Db connected successfully!");
 
-        await pool.execute(`
-            CREATE TABLE IF NOT EXISTS user (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            email VARCHAR(255) NOT NULL UNIQUE,
-            password VARCHAR(255) NOT NULL,
-            name VARCHAR(100) NOT NULL,
-            firstname VARCHAR(100) NOT NULL,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            );
-        `);
-    } catch (err) {
-        console.log("[!] Database init error :", err);
-        process.exit(1);
-    }
+let pool;
+//rajout de la connexion à la base
+async function initDatabase() {
+  try {
+    pool = mysql.createPool(dbConfig); 
+    console.log("[*] Connected to MySQL successfully!");
+  } catch (err) {
+    console.error("[!] Database init error:", err);
+    process.exit(1);
+  }
 }
 
 async function selectUser() {
@@ -107,6 +74,35 @@ app.get('/test', async (req, res) => {
         res.json(users);
     } catch (err) {
         res.status(500).json({ error: 'Database error' });
+    }
+});
+
+
+
+app.post('/login', async (req, res) => {
+    const { email, password } = req.body;
+
+    try {
+
+        const [rows] = await pool.execute('SELECT * FROM user WHERE email = ?', [email]);
+
+        if (rows.length === 0) {
+            return res.status(400).json({ success: false, message: 'Utilisateur non trouvé' });
+        }
+
+        const user = rows[0];
+
+
+        const passwordMatch = password === user.password; // ou bcrypt.compare(password, user.password)
+        if (!passwordMatch) {
+            return res.status(400).json({ success: false, message: 'Mot de passe incorrect' });
+        }
+
+        // Si tout est ok
+        res.json({ success: true, message: 'Connexion réussie', userId: user.id });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ success: false, message: 'Erreur serveur' });
     }
 });
 
