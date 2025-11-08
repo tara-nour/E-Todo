@@ -16,25 +16,34 @@ const Register = () => {
     const submitAndSend = async (e) => {
         e.preventDefault();
 
-        console.log('Envoi des données:', {
-            firstName,
-            lastName,
-            email,
-            birthdate,
-            region,
-            password: '***',
-            phoneNumber
-        });
-
         try {
-            // TODO: Implémenter la logique d'inscription
-            console.log('Inscription réussie');
-            navigate('/dashboard');
+            const res = await fetch('http://localhost:8080/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email,
+                    password,
+                    name: lastName,
+                    firstname: firstName
+                })
+            });
+
+            const data = await res.json();
+            console.log('Réponse backend:', data);
+
+            if(data.success) {
+                alert('Inscription réussie !');
+                navigate('/dashboard');
+            } else {
+                alert('Erreur : ' + data.message);
+            }
+
         } catch (err) {
-            console.error('Erreur inscription:', err.message);
-            alert(err.message);
+            console.error('Erreur inscription:', err);
+            alert('Impossible de s’inscrire, vérifie les champs ou le serveur.');
         }
     };
+
 
     return (
         <section id="register" className="min-h-screen flex items-start justify-center overflow-hidden pt-28">
