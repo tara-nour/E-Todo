@@ -27,12 +27,25 @@ const Login = () => {
         console.log("Login:", { email, password });
 
         try {
-            // TODO: Implémenter la logique de connexion
-            console.log("Connexion réussie");
-            navigate('/dashboard');
+            const res = await fetch('http://localhost:8080/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await res.json();
+            console.log('Réponse backend:', data);
+
+            if (data.success) {
+                alert('Connexion réussie !');
+                navigate('/dashboard');
+            } else {
+                alert('Erreur : ' + data.message);
+            }
+
         } catch (err) {
-            console.error("Erreur de connexion : ", err.message);
-            alert(err.message);
+            console.error("Erreur de connexion : ", err);
+            alert('Impossible de se connecter, vérifie le serveur ou les champs');
         }
     };
 
