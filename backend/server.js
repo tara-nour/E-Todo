@@ -54,6 +54,20 @@ async function initDatabase() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
         `);
+
+        await pool.execute(`
+            CREATE TABLE IF NOT EXISTS todo (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                title VARCHAR(255) NOT NULL,
+                description TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                due_time DATETIME NULL,
+                status ENUM('not started', 'todo', 'in progress', 'done') DEFAULT 'not started',
+                user_id INT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+            );
+        `)
+
     } catch (err) {
         console.log("[!] Database init error :", err);
         process.exit(1);
@@ -87,6 +101,19 @@ async function addUser(email, password, name, firstname) {
     }
 }
 
+async function addTodo(userId, title, description, dueTime, status) {
+    try {
+        const [result] = await pool.execute(
+            'INSERT INTO todo (title, description, due_time, status, user_id) VALUES (?, ?, ?, ?, ?)',
+            [title, description || '', dueTime || null, status || 'not started', userId]
+        );
+        return result;
+    } catch (err) {
+        console.log("[!] Database error (addTodo):", err);
+        throw err;
+    }
+}
+
 app.post('/register', async (req, res) => {
     try {
         const {email, password, name, firstname} = req.body;
@@ -101,6 +128,37 @@ app.post('/register', async (req, res) => {
     }
 });
 
+app.post('/todos', async (req, res) => {
+    try {
+        const { userId, title, description, dueTime, status } = req.body;
+
+        if (!userId || !title) {
+            return res.status(400).json({ error: 'Missing required fields (userId or title)' });
+        }
+
+        const result = await addTodo(userId, title, description, dueTime, status);
+
+        res.json({
+            success: true,
+            todoId: result.insertId,
+            message: 'Todo created successfully'
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Failed to create todo' });
+    }
+});
+
+app.get('/todos', async (req, res) => {
+    try {
+        const [rows] = await pool.execute('SELECT * FROM todo');
+        res.json(rows);
+    } catch (err) {
+        res.status(500).json({ error: 'Failed to fetch todos' });
+    }
+});
+
+
 app.get('/test', async (req, res) => {
     try {
         const users = await selectUser();
@@ -109,6 +167,7 @@ app.get('/test', async (req, res) => {
         res.status(500).json({ error: 'Database error' });
     }
 });
+
 
 const PORT = 8080;
 initDatabase().then(() => {
