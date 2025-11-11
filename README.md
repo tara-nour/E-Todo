@@ -1,10 +1,26 @@
-# eTodo - Application de gestion de tâches
+# Trellux 📑
+Trellux est une web app inspirée de Trello développée dans le cadre d'un projet Epitech.
+L'application permet de gérer des tâches de manière visuelle en comportant plusieures cartes et vues personnalisables pour organiser au mieux son espace de travail.
 
-Une application web moderne de gestion de tâches construite avec React.
+# Stack utilisée🖥️
+## Node.js
+Node.js est une plateforme d’exécution (runtime) JavaScript côté serveur, conçue pour créer des applications rapides et modulables. Elle repose sur un modèle asynchrone et orienté événements, ce qui permet de gérer efficacement un grand nombre de connexions simultanées.
+Node.js est accompagné de son package manager NPM permettant d'installer des dépendances directement dans le workspace.
 
-## Prérequis
+### React Framework ⚛
+React est un framework web moderne et modulable qui permet de combiner JavaScript et HTML. Sa principale force réside dans son système de composants, qui permet de diviser l’interface en éléments graphiques réutilisables et indépendants.
 
-Avant de commencer, assurez-vous d'avoir installé sur votre ordinateur :
+### Tailwind CSS ✏️
+Tailwind CSS est un framework moderne et flexible qui facilite la création d’interfaces web. Il repose sur un système de classes utilitaires permettant de styliser directement les éléments HTML, ce qui rend le développement plus rapide, cohérent et facilement personnalisable.
+
+### Express.js 🖧
+Express.js est un framework web minimaliste et flexible pour Node.js. Il simplifie la création d’applications web et d’API en offrant une structure légère, une gestion efficace des routes et un grand nombre de middlewares pour étendre facilement ses fonctionnalités.
+
+### Dotenv
+Dotenv est une bibliothèque qui permet de charger facilement des variables d’environnement depuis un fichier .env dans une application. Elle est couramment utilisée pour gérer de manière sécurisée les informations sensibles, comme les clés API ou les identifiants de base de données, sans les exposer directement dans le code source.
+
+# Installation & usage
+
 
 ### 1. Node.js et npm
 
