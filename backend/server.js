@@ -1,7 +1,10 @@
 require('dotenv').config(); 
-const express = require('express')
-const mysql = require('mysql2/promise')
+const express = require('express');
+const cors =require('cors');
+const mysql = require('mysql2/promise');
+
 const app = express();
+app.use(cors())
 app.use(express.json());
 
 const dbConfig = {
@@ -50,6 +53,13 @@ async function initDatabase() {
     }
 }
 
+function getPool() {
+    return pool;
+}
+module.exports = { getPool };
+
+
+
 async function selectUser() {
     try {
         const [rows] = await pool.execute('SELECT * FROM user');
@@ -59,6 +69,9 @@ async function selectUser() {
         throw err;
     }
 }
+
+
+
 
 app.get('/', (req, res) => {
     res.send('hello world');
@@ -90,19 +103,6 @@ async function addTodo(userId, title, description, dueTime, status) {
     }
 }
 
-app.post('/register', async (req, res) => {
-    try {
-        const {email, password, name, firstname} = req.body;
-        const result = await addUser(email, password, name, firstname);
-        res.json({
-            success: true,
-            userId: result.insertId,
-            message: 'User registered successfully'
-        });
-    } catch (err) {
-        res.status(500).json({ error: 'Failed to register user' });
-    }
-});
 
 app.post('/todos', async (req, res) => {
     try {
@@ -145,9 +145,15 @@ app.get('/test', async (req, res) => {
 });
 
 
-const PORT = 8080;
+const PORT = 3000;
 initDatabase().then(() => {
+    const authRoutes=require('./routes/register');
+    const loginRoutes=require('./routes/login');
+    app.use('/api/auth', authRoutes);
+    app.use('/api/auth', loginRoutes);
+
     app.listen(PORT, () => {
         console.log(`[*] Server running on http://localhost:${PORT}`);
+        console.log('[*] Routes chargées : /api/auth/register', '/api/auth/login');
     });
 })

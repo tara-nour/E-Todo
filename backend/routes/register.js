@@ -1,15 +1,58 @@
+const express = require('express');
+const router = express.Router();
 
 
-app.post('/register', async (req, res) => {
+async function addUser(email, password, name, firstname) {
     try {
-        const {email, password, name, firstname} = req.body;
+        const { getPool } = require('../server');
+        const pool = getPool();
+        
+        const [result] = await pool.execute(
+            'INSERT INTO user (email, password, name, firstname) VALUES (?, ?, ?, ?)',
+            [email, password, name, firstname]
+        );
+        return result;
+    } catch (err) {
+        console.log("[!] Database error: ", err);
+        throw err;
+    }
+}
+
+router.post('/register', async (req, res) => {
+    try {
+        console.log('[*] Requête register reçue:', req.body);
+        
+        const { email, password, name, firstname } = req.body;
+        
+        if (!email || !password || !name || !firstname) {
+            return res.status(400).json({ 
+                success: false,
+                message: 'Tous les champs sont requis' 
+            });
+        }
+        
         const result = await addUser(email, password, name, firstname);
-        res.json({
+        
+        return res.json({
             success: true,
             userId: result.insertId,
             message: 'User registered successfully'
         });
     } catch (err) {
-        res.status(500).json({ error: 'Failed to register user' });
+        console.error('[!] Register error:', err);
+        
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ 
+                success: false,
+                message: 'Cet email est déjà utilisé' 
+            });
+        }
+        
+        return res.status(500).json({ 
+            success: false,
+            message: 'Failed to register user: ' + err.message
+        });
     }
 });
+
+module.exports = router;

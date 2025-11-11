@@ -1,29 +1,62 @@
-app.post('/login', async (req, res) => {
+const express = require('express');
+const router = express.Router();
 
-    const { email, password } = req.body;
+router.post('/login', async (req, res) => {
     try {
+        console.log('[*] Requête login reçue:', req.body);
+        
+        const { email, password } = req.body;
+        
+   
+        if (!email || !password) {
+            return res.status(400).json({ 
+                success: false,
+                message: 'Email et mot de passe requis' 
+            });
+        }
+ 
+        const { getPool } = require('../server');
+        const pool = getPool();
 
-        const [rows] = await pool.execute('SELECT * FROM user WHERE email = ?', [email]);
+        const [rows] = await pool.execute(
+            'SELECT * FROM user WHERE email = ?',
+            [email]
+        );
+        
         if (rows.length === 0) {
-            return res.status(400).json({ success: false, message: 'Utilisateur non trouvé' });
+            return res.status(401).json({ 
+                success: false,
+                message: 'Email ou mot de passe incorrect' 
+            });
         }
+        
         const user = rows[0];
-
-        const passwordMatch = password === user.password; // ou bcrypt.compare(password, user.password)
-
-
-        if (!passwordMatch) {
-
-
-            return res.status(400).json({ success: false, message: 'Mot de passe incorrect' });
-
-
+  
+        if (user.password !== password) {
+            return res.status(401).json({ 
+                success: false,
+                message: 'Email ou mot de passe incorrect' 
+            });
         }
-        // Si tout est ok
-        res.json({ success: true, message: 'Connexion réussie', userId: user.id });
+        return res.json({
+            success: true,
+            userId: user.id,
+            message: 'Connexion réussie',
+            user: {
+                id: user.id,
+                email: user.email,
+                firstname: user.firstname,
+                name: user.name
+            }
+        });
+        
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ success: false, message: 'Erreur serveur' });
+        console.error('[!] Login error:', err);
+        return res.status(500).json({ 
+            success: false,
+            message: 'Erreur serveur: ' + err.message
+        });
     }
-
 });
+
+module.exports = router;
