@@ -1,10 +1,10 @@
 require('dotenv').config(); 
 const express = require('express');
-const cors =require('cors');
+const cors = require('cors');
 const mysql = require('mysql2/promise');
 
 const app = express();
-app.use(cors())
+app.use(cors());
 app.use(express.json());
 
 const dbConfig = {
@@ -25,12 +25,12 @@ async function initDatabase() {
 
         await pool.execute(`
             CREATE TABLE IF NOT EXISTS user (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            email VARCHAR(255) NOT NULL UNIQUE,
-            password VARCHAR(255) NOT NULL,
-            name VARCHAR(100) NOT NULL,
-            firstname VARCHAR(100) NOT NULL,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                email VARCHAR(255) NOT NULL UNIQUE,
+                password VARCHAR(255) NOT NULL,
+                name VARCHAR(100) NOT NULL,
+                firstname VARCHAR(100) NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
         `);
 
@@ -45,7 +45,7 @@ async function initDatabase() {
                 user_id INT NOT NULL,
                 FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
             );
-        `)
+        `);
 
     } catch (err) {
         console.log("[!] Database init error :", err);
@@ -70,71 +70,12 @@ async function selectUser() {
     }
 }
 
-
-
-
+// route de base
 app.get('/', (req, res) => {
     res.send('hello world');
 });
 
-async function addUser(email, password, name, firstname) {
-    try {
-        const [result] = await pool.execute(
-            'INSERT INTO user (email, password, name, firstname) VALUES (?, ?, ?, ?)',
-            [email, password, name, firstname]
-        );
-        return result;
-    } catch (err) {
-        console.log("[!] Database error: ", err);
-        throw err;
-    }
-}
-
-async function addTodo(userId, title, description, dueTime, status) {
-    try {
-        const [result] = await pool.execute(
-            'INSERT INTO todo (title, description, due_time, status, user_id) VALUES (?, ?, ?, ?, ?)',
-            [title, description || '', dueTime || null, status || 'not started', userId]
-        );
-        return result;
-    } catch (err) {
-        console.log("[!] Database error (addTodo):", err);
-        throw err;
-    }
-}
-
-
-app.post('/todos', async (req, res) => {
-    try {
-        const { userId, title, description, dueTime, status } = req.body;
-
-        if (!userId || !title) {
-            return res.status(400).json({ error: 'Missing required fields (userId or title)' });
-        }
-
-        const result = await addTodo(userId, title, description, dueTime, status);
-
-        res.json({
-            success: true,
-            todoId: result.insertId,
-            message: 'Todo created successfully'
-        });
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: 'Failed to create todo' });
-    }
-});
-
-app.get('/todos', async (req, res) => {
-    try {
-        const [rows] = await pool.execute('SELECT * FROM todo');
-        res.json(rows);
-    } catch (err) {
-        res.status(500).json({ error: 'Failed to fetch todos' });
-    }
-});
-
-
+//  test 
 app.get('/test', async (req, res) => {
     try {
         const users = await selectUser();
@@ -145,15 +86,19 @@ app.get('/test', async (req, res) => {
 });
 
 
+
 const PORT = 3000;
 initDatabase().then(() => {
-    const authRoutes=require('./routes/register');
-    const loginRoutes=require('./routes/login');
+    const authRoutes = require('./routes/register');
+    const loginRoutes = require('./routes/login');
+    const todoRoutes = require('./routes/todo'); // on ajoute la route todo séparée
+
     app.use('/api/auth', authRoutes);
     app.use('/api/auth', loginRoutes);
+    app.use('/api/todos', todoRoutes); // toutes les routes todo commencent ici
 
     app.listen(PORT, () => {
         console.log(`[*] Server running on http://localhost:${PORT}`);
-        console.log('[*] Routes chargées : /api/auth/register', '/api/auth/login');
+        console.log('[*] Routes chargées : /api/auth/register, /api/auth/login, /api/todos');
     });
-})
+});
