@@ -31,7 +31,10 @@ const ProjectCard = ({ cardId, title, image, onDelete, linkTo, onAddTask, onTogg
                     </h3>
                     {/* {onDelete && ( */}
                         <button
-                            onClick={onDelete}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onDelete();
+                            }}
                             className="text-gray-400 hover:text-red-500 transition-colors duration-200 rounded-apple-xs p-1 hover:bg-red-50 flex-shrink-0"
                             aria-label="Delete card"
                         >
