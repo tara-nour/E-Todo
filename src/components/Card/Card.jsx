@@ -14,7 +14,7 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
     };
 
     return (
-        <div className="apple-card bg-white p-4 hover:shadow-md transition-shadow duration-200 w-[280px] flex-shrink-0 border border-gray-200">
+        <div className="apple-card bg-white p-5 hover:shadow-lg transition-all duration-200 w-full border border-gray-200 flex flex-col min-h-[200px]">
             <div className="flex items-start justify-between gap-3 mb-3">
                 <h3 className="text-base font-semibold text-gray-900">
                     {title}
@@ -32,21 +32,21 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                 )}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5 flex-1">
                 {tasks.map(task => (
-                    <div key={task.id} className="flex items-start gap-2 group">
+                    <div key={task.id} className="flex items-start gap-2.5 group">
                         <input
                             type="checkbox"
                             checked={task.completed}
                             onChange={() => onToggleTask(cardId, task.id)}
-                            className="mt-0.5 h-4 w-4 rounded-apple-xs border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                            className="mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
                         />
-                        <span className={`flex-1 text-sm ${task.completed ? 'line-through text-gray-400' : 'text-gray-700'}`}>
+                        <span className={`flex-1 text-[15px] leading-relaxed ${task.completed ? 'line-through text-gray-400' : 'text-gray-700'}`}>
                             {task.text}
                         </span>
                         <button
                             onClick={() => onDeleteTask(cardId, task.id)}
-                            className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 transition-all duration-200 rounded-apple-xs p-0.5 hover:bg-red-50"
+                            className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 transition-all duration-200 rounded p-0.5 hover:bg-red-50"
                             aria-label="Delete task"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -57,7 +57,7 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                 ))}
             </div>
 
-            <div className="mt-3 border-t border-gray-200 pt-3">
+            <div className="mt-auto pt-4 border-t border-gray-200">
                 {isAddingTask ? (
                     <form onSubmit={handleAddTask}>
                         <input
@@ -65,13 +65,13 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                             value={newTaskText}
                             onChange={(e) => setNewTaskText(e.target.value)}
                             placeholder="Nouvelle tâche..."
-                            className="apple-input w-full px-2 py-1 text-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2"
+                            className="apple-input w-full px-3 py-2 text-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2"
                             autoFocus
                         />
                         <div className="flex gap-2">
                             <button
                                 type="submit"
-                                className="apple-button flex-1 bg-blue-600 text-white py-1 px-2 text-xs hover:bg-blue-700 transition-colors"
+                                className="apple-button flex-1 bg-blue-600 text-white py-1.5 px-3 text-sm hover:bg-blue-700 transition-colors"
                             >
                                 Ajouter
                             </button>
@@ -81,7 +81,7 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                                     setIsAddingTask(false);
                                     setNewTaskText("");
                                 }}
-                                className="apple-button flex-1 bg-gray-200 text-gray-700 py-1 px-2 text-xs hover:bg-gray-300 transition-colors"
+                                className="apple-button flex-1 bg-gray-200 text-gray-700 py-1.5 px-3 text-sm hover:bg-gray-300 transition-colors"
                             >
                                 Annuler
                             </button>
@@ -90,7 +90,7 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                 ) : (
                     <button
                         onClick={() => setIsAddingTask(true)}
-                        className="w-full text-left text-sm text-gray-500 hover:text-blue-600 transition-colors flex items-center gap-2 rounded-apple-xs p-1 hover:bg-blue-50"
+                        className="w-full text-left text-sm text-gray-500 hover:text-blue-600 transition-colors flex items-center gap-2 rounded p-2 hover:bg-blue-50"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                             <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />

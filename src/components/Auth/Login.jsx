@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [step, setStep] = useState("email"); // "email" or "password"
+    const [step, setStep] = useState("email");
     const navigate = useNavigate();
 
     const handleContinue = (e) => {
@@ -37,8 +37,8 @@ const Login = () => {
     };
 
     return (
-        <section id="login" className="min-h-screen flex items-center justify-center overflow-hidden">
-            <div className="w-full max-w-md px-6">
+        <section id="login" className="min-h-screen flex items-center justify-center overflow-hidden py-12 px-4">
+            <div className="w-full max-w-md px-4 sm:px-6">
 
                 <div className="flex justify-center mb-8">
                     <div className="flex gap-2">
@@ -46,7 +46,7 @@ const Login = () => {
                     </div>
                 </div>
 
-                <h1 className="text-black text-[32px] font-semibold text-center mb-8 tracking-tight">
+                <h1 className="text-black text-[24px] sm:text-[32px] font-semibold text-center mb-6 sm:mb-8 tracking-tight">
                     Sign in with Trellux Account
                 </h1>
 

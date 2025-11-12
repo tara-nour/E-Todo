@@ -97,6 +97,16 @@
     overflow-x: hidden;
     max-width: 100vw;
   }
+
+  /* Custom scrollbar for horizontal scrolling on mobile */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
 }
 
 /* Apple-inspired Squircle Components */
