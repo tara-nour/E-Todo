@@ -96,7 +96,9 @@ initDatabase().then(() => {
 
     app.use('/api/auth', authRoutes);
     app.use('/api/auth', loginRoutes);
-    app.use('/api/todos', todoRoutes); // toutes les routes todo commencent ici
+    app.use('/api/getTodo', todoRoutes); // toutes les routes todo commencent ici
+    app.use('/api/Posttodo', todoRoutes);app.use('/api/getTodo', todoRoutes);
+    app.use('/api/deleteTodo', todoRoutes);
     app.use('/api/user', userRoutes);
 
     app.listen(PORT, () => {
