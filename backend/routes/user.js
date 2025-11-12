@@ -9,7 +9,7 @@ async function getUserById(userId){
 
 
         const [rows] = await pool.execute(
-            'SELECT id, email, name, firstname, created_at FROM user WHERE id = ?',
+            'SELECT id, email, password, name, firstname, created_at FROM user WHERE id = ?',
             [userId]
         );
         return rows;
