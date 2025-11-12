@@ -96,6 +96,7 @@ initDatabase().then(() => {
     const deleteTodoRoutes = require('./routes/deleteTodo'); 
     const userRoutes=require('./routes/user');
     const userTodoRoutes=require('./routes/usertodo');
+    const userUpdateRoutes= require('./routes/userupdate');
 
     app.use('/api/register', authRoutes);
     app.use('/api/auth', loginRoutes);
@@ -104,6 +105,7 @@ initDatabase().then(() => {
     app.use('/api/todos', deleteTodoRoutes);
     app.use('/api/user', userRoutes);
     app.use('/api/usertodo', userTodoRoutes);
+    app.use('api/userupdate', userUpdateRoutes);
 
     app.listen(PORT, () => {
         console.log(`[*] Server running on http://localhost:${PORT}`);
