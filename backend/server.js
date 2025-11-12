@@ -92,7 +92,7 @@ initDatabase().then(() => {
     const authRoutes = require('./routes/register');
     const loginRoutes = require('./routes/login');
     const getTodoRoutes = require('./routes/getTodo');
-    const postTodoRoutes = require('./routes/postTodo');
+    const postTodoRoutes = require('./routes/Posttodo');
     const deleteTodoRoutes = require('./routes/deleteTodo'); 
     const userRoutes=require('./routes/user');
 
