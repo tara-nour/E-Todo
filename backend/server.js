@@ -91,14 +91,16 @@ const PORT = 3000;
 initDatabase().then(() => {
     const authRoutes = require('./routes/register');
     const loginRoutes = require('./routes/login');
-    const todoRoutes = require('./routes/todo'); // on ajoute la route todo séparée
+    const getTodoRoutes = require('./routes/getTodo');
+    const postTodoRoutes = require('./routes/postTodo');
+    const deleteTodoRoutes = require('./routes/deleteTodo'); 
     const userRoutes=require('./routes/user');
 
-    app.use('/api/auth', authRoutes);
+    app.use('/api/register', authRoutes);
     app.use('/api/auth', loginRoutes);
-    app.use('/api/getTodo', todoRoutes); // toutes les routes todo commencent ici
-    app.use('/api/Posttodo', todoRoutes);app.use('/api/getTodo', todoRoutes);
-    app.use('/api/deleteTodo', todoRoutes);
+    app.use('/api/todos', getTodoRoutes);
+    app.use('/api/todos', postTodoRoutes);
+    app.use('/api/todos', deleteTodoRoutes);
     app.use('/api/user', userRoutes);
 
     app.listen(PORT, () => {
