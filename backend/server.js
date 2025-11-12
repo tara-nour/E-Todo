@@ -92,10 +92,12 @@ initDatabase().then(() => {
     const authRoutes = require('./routes/register');
     const loginRoutes = require('./routes/login');
     const todoRoutes = require('./routes/todo'); // on ajoute la route todo séparée
+    const userRoutes=require('./routes/user');
 
     app.use('/api/auth', authRoutes);
     app.use('/api/auth', loginRoutes);
     app.use('/api/todos', todoRoutes); // toutes les routes todo commencent ici
+    app.use('/api/user', userRoutes);
 
     app.listen(PORT, () => {
         console.log(`[*] Server running on http://localhost:${PORT}`);
