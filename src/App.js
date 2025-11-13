@@ -7,6 +7,7 @@ import PageTransition from './components/shared/PageTransition';
 import Dashboard from './components/Board/Dashboard';
 import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
+import Settings from './components/User/Settings/Settings'
 
 function AnimatedRoutes() {
     const location = useLocation();
@@ -19,6 +20,7 @@ function AnimatedRoutes() {
                 <Route path="/dashboard" element={<PageTransition><Dashboard /></PageTransition>} />
                 <Route path ="/login" element={<PageTransition><Login /></PageTransition>} />
                 <Route path ="/register" element={<PageTransition><Register /></PageTransition>} />
+                <Route path ="/settings" element={<PageTransition><Settings /></PageTransition>} />
              </Routes>
         </AnimatePresence>
     );

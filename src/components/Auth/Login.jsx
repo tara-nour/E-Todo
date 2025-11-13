@@ -37,8 +37,8 @@ const Login = () => {
             console.log('Réponse backend:', data);
 
             if (data.success) {
-                alert('Connexion réussie !');
-                navigate('/dashboard');
+                // alert('Connexion réussie !'); -> Remplacer par belle UI/UX
+                navigate('/settings');
             } else {
                 alert('Erreur : ' + data.message);
             }
