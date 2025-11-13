@@ -16,7 +16,7 @@ router.post('/login', async (req, res) => {
             });
         }
  
-        const { getPool } = require('../server');
+        const { getPool } = require('../../server');
         const pool = getPool();
 
         const [rows] = await pool.execute(

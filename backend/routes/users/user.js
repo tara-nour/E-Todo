@@ -4,7 +4,7 @@ const { getPool } = require('../../server');
 
 async function getUserById(userId){
     try {
-        const {getPool}=require('../server');
+        const {getPool}=require('../../server');
         const pool = getPool();
 
 
