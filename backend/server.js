@@ -89,25 +89,30 @@ app.get('/test', async (req, res) => {
 
 const PORT = 3000;
 initDatabase().then(() => {
-    const authRoutes = require('./routes/register');
-    const loginRoutes = require('./routes/login');
-    const getTodoRoutes = require('./routes/getTodo');
-    const postTodoRoutes = require('./routes/Posttodo');
-    const deleteTodoRoutes = require('./routes/deleteTodo'); 
-    const userRoutes=require('./routes/user');
-    const userTodoRoutes=require('./routes/usertodo');
-    const userUpdateRoutes= require('./routes/userupdate');
-    const userDeleteRoutes=require('./routes/userdelete');
+    const registerRoutes = require('./routes/auth/register');
+    const loginRoutes = require('./routes/auth/login');
 
-    app.use('/api/register', authRoutes);
+    app.use('/api/register', registerRoutes);
     app.use('/api/auth', loginRoutes);
+
+    const getTodoRoutes = require('./routes/todos/getTodo');
+    const postTodoRoutes = require('./routes/todos/Posttodo');
+    const deleteTodoRoutes = require('./routes/todos/deleteTodo'); 
+
     app.use('/api/todos', getTodoRoutes);
     app.use('/api/todos', postTodoRoutes);
     app.use('/api/todos', deleteTodoRoutes);
-    app.use('/api/user', userRoutes);
-    app.use('/api/usertodo', userTodoRoutes);
-    app.use('/api/userupdate', userUpdateRoutes);
-    app.use('/api/userdelete', userDeleteRoutes);
+
+    const userRoutes=require('./routes/user/user');
+    const userTodoRoutes=require('./routes/user/usertodo');
+    const userUpdateRoutes= require('./routes/user/userupdate');
+    const userDeleteRoutes=require('./routes/user/userdelete');
+
+
+    app.use('/api/users', userRoutes);
+    app.use('/api/users', userTodoRoutes);
+    app.use('/api/users', userUpdateRoutes);
+    app.use('/api/users', userDeleteRoutes);
 
     app.listen(PORT, () => {
         console.log(`[*] Server running on http://localhost:${PORT}`);
