@@ -92,7 +92,7 @@ initDatabase().then(() => {
     const registerRoutes = require('./routes/auth/register');
     const loginRoutes = require('./routes/auth/login');
 
-    app.use('/api/register', registerRoutes);
+    app.use('/api/auth', registerRoutes);
     app.use('/api/auth', loginRoutes);
 
     const getTodoRoutes = require('./routes/todos/getTodo');

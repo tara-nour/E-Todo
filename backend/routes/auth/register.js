@@ -4,7 +4,6 @@ const { getPool } = require('../../server');
 
 async function addUser(email, password, name, firstname) {
     try {
-        const { getPool } = require('../server');
         const pool = getPool();
         
         const [result] = await pool.execute(
