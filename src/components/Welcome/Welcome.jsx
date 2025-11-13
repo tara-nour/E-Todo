@@ -3,16 +3,15 @@ import React from "react";
 const Welcome = () => {
     return (
         <div className="bg-white font-['SF_Pro'] antialiased overflow-hidden">
-            {/* Hero Section - Ultra Minimal */}
             <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
-                <div className="relative z-10 max-w-[980px] mx-auto px-6 text-center py-32">
-                    <h1 className="text-6xl md:text-7xl lg:text-[80px] font-semibold tracking-[-0.015em] text-gray-900 leading-[1.05] mb-4 animate-fadeIn">
+                <div className="relative z-10 max-w-[980px] mx-auto px-4 sm:px-6 text-center py-20 sm:py-28 md:py-32">
+                    <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-semibold tracking-[-0.015em] text-gray-900 leading-[1.05] mb-4 animate-fadeIn">
                         Trellux
                     </h1>
-                    <p className="text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mb-3 tracking-[-0.015em] leading-tight">
+                    <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mb-3 tracking-[-0.015em] leading-tight">
                         Organize everything.
                     </p>
-                    <p className="text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-500 mb-12 tracking-[-0.015em] leading-tight">
+                    <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-500 mb-8 sm:mb-12 tracking-[-0.015em] leading-tight">
                         Accomplish anything.
                     </p>
 
@@ -36,18 +35,18 @@ const Welcome = () => {
             </section>
 
             {/* Feature Section */}
-            <section className="py-24 md:py-40 bg-[#fbfbfd] border-t border-b border-gray-200">
-                <div className="max-w-[980px] mx-auto px-6">
-                    <div className="text-center mb-24">
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-[-0.015em] text-gray-900 mb-5 leading-tight">
+            <section className="py-16 sm:py-24 md:py-40 bg-[#fbfbfd] border-t border-b border-gray-200">
+                <div className="max-w-[980px] mx-auto px-4 sm:px-6">
+                    <div className="text-center mb-16 sm:mb-24">
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-[-0.015em] text-gray-900 mb-4 sm:mb-5 leading-tight">
                             Intelligence meets simplicity.
                         </h2>
-                        <p className="text-xl md:text-2xl text-gray-600 font-normal max-w-[600px] mx-auto leading-[1.4]">
+                        <p className="text-lg sm:text-xl md:text-2xl text-gray-600 font-normal max-w-[600px] mx-auto leading-[1.4]">
                             Advanced algorithms that understand your workflow and organize tasks automatically.
                         </p>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-8 max-w-[900px] mx-auto">
+                    <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 max-w-[900px] mx-auto">
                         <div className="text-center">
                             <div className="mb-5">
                                 <svg className="w-12 h-12 text-gray-900 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -94,15 +93,15 @@ const Welcome = () => {
             </section>
 
             {/* Highlight Section */}
-            <section className="py-24 md:py-40 bg-white">
-                <div className="max-w-[980px] mx-auto px-6 text-center">
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-gray-900 mb-6 tracking-[-0.015em] leading-tight">
+            <section className="py-16 sm:py-24 md:py-40 bg-white">
+                <div className="max-w-[980px] mx-auto px-4 sm:px-6 text-center">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-gray-900 mb-4 sm:mb-6 tracking-[-0.015em] leading-tight">
                         Designed for everyone.
                     </h2>
-                    <p className="text-xl md:text-2xl text-gray-600 font-normal max-w-[700px] mx-auto leading-[1.4] mb-16">
+                    <p className="text-lg sm:text-xl md:text-2xl text-gray-600 font-normal max-w-[700px] mx-auto leading-[1.4] mb-12 sm:mb-16">
                         From solo entrepreneurs to Fortune 500 teams. Trellux adapts to the way you work.
                     </p>
-                    <div className="grid md:grid-cols-2 gap-12 max-w-[800px] mx-auto text-left">
+                    <div className="grid sm:grid-cols-2 gap-8 sm:gap-12 max-w-[800px] mx-auto text-left">
                         <div>
                             <h3 className="text-2xl font-semibold text-gray-900 mb-3 tracking-tight">For individuals</h3>
                             <p className="text-[17px] text-gray-600 leading-[1.5] font-normal mb-4">
@@ -126,15 +125,15 @@ const Welcome = () => {
             </section>
 
             {/* Platform Section */}
-            <section className="py-24 md:py-40 bg-[#fbfbfd] border-t border-b border-gray-200">
-                <div className="max-w-[980px] mx-auto px-6 text-center">
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-gray-900 mb-5 tracking-[-0.015em] leading-tight">
+            <section className="py-16 sm:py-24 md:py-40 bg-[#fbfbfd] border-t border-b border-gray-200">
+                <div className="max-w-[980px] mx-auto px-4 sm:px-6 text-center">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-gray-900 mb-4 sm:mb-5 tracking-[-0.015em] leading-tight">
                         Everywhere you are.
                     </h2>
-                    <p className="text-xl md:text-2xl text-gray-600 font-normal max-w-[650px] mx-auto mb-20 leading-[1.4]">
+                    <p className="text-lg sm:text-xl md:text-2xl text-gray-600 font-normal max-w-[650px] mx-auto mb-12 sm:mb-20 leading-[1.4]">
                         Native apps for all your devices. Your tasks, always in sync.
                     </p>
-                    <div className="flex justify-center items-center gap-6 md:gap-12 flex-wrap text-sm text-gray-500">
+                    <div className="flex justify-center items-center gap-4 sm:gap-6 md:gap-12 flex-wrap text-sm text-gray-500">
                         <span className="font-normal">iPhone</span>
                         <span className="font-normal">iPad</span>
                         <span className="font-normal">Mac</span>
@@ -145,15 +144,15 @@ const Welcome = () => {
             </section>
 
             {/* Final CTA Section */}
-            <section className="py-24 md:py-40 bg-white">
-                <div className="max-w-[640px] mx-auto px-6 text-center">
-                    <h2 className="text-4xl md:text-5xl lg:text-[56px] font-semibold text-gray-900 mb-6 tracking-[-0.015em] leading-tight">
+            <section className="py-16 sm:py-24 md:py-40 bg-white">
+                <div className="max-w-[640px] mx-auto px-4 sm:px-6 text-center">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold text-gray-900 mb-4 sm:mb-6 tracking-[-0.015em] leading-tight">
                         Start organizing today.
                     </h2>
-                    <p className="text-xl md:text-2xl text-gray-600 font-normal mb-10 leading-[1.4]">
+                    <p className="text-lg sm:text-xl md:text-2xl text-gray-600 font-normal mb-8 sm:mb-10 leading-[1.4]">
                         Free for 14 days. No credit card required.
                     </p>
-                    <a href="#start" className="text-[#06c] hover:underline text-[21px] font-normal">
+                    <a href="#start" className="text-[#06c] hover:underline text-lg sm:text-[21px] font-normal">
                         Get started →
                     </a>
                 </div>
@@ -161,10 +160,10 @@ const Welcome = () => {
 
             {/* Footer */}
             <footer className="border-t border-gray-200 py-5 bg-white">
-                <div className="max-w-[980px] mx-auto px-6">
+                <div className="max-w-[980px] mx-auto px-4 sm:px-6">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-[12px] text-gray-500">
-                        <p className="font-normal">Copyright © 2025 Trellux Inc. All rights reserved.</p>
-                        <div className="flex gap-5">
+                        <p className="font-normal text-center md:text-left">Copyright © 2025 Trellux Inc. All rights reserved.</p>
+                        <div className="flex gap-4 sm:gap-5">
                             <a href="#privacy" className="hover:text-gray-900 transition-colors font-normal">Privacy Policy</a>
                             <a href="#terms" className="hover:text-gray-900 transition-colors font-normal">Terms of Use</a>
                         </div>

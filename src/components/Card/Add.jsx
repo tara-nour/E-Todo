@@ -22,27 +22,27 @@ const Add = ({ title, onAdd }) => {
 
     if (isFormOpen) {
         return (
-            <div className="apple-card bg-white p-3 w-[240px] flex-shrink-0 border-2 border-gray-300">
-                <form onSubmit={handleSubmit} className="mt-6">
+            <div className="apple-card bg-white p-5 w-full border-2 border-gray-300 flex flex-col min-h-[200px]">
+                <form onSubmit={handleSubmit} className="flex flex-col h-full">
                     <input
                         type="text"
                         placeholder="Titre de la carte"
                         value={cardTitle}
                         onChange={(e) => setCardTitle(e.target.value)}
-                        className="apple-input w-full mb-2 px-2 py-1 text-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="apple-input w-full mb-4 px-3 py-2 text-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         autoFocus
                     />
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 mt-auto">
                         <button
                             type="submit"
-                            className="apple-button flex-1 bg-blue-600 text-white py-1 px-3 text-sm hover:bg-blue-700 transition-colors"
+                            className="apple-button flex-1 bg-blue-600 text-white py-2 px-3 text-sm hover:bg-blue-700 transition-colors"
                         >
                             Ajouter
                         </button>
                         <button
                             type="button"
                             onClick={handleCancel}
-                            className="apple-button flex-1 bg-gray-200 text-gray-700 py-1 px-3 text-sm hover:bg-gray-300 transition-colors"
+                            className="apple-button flex-1 bg-gray-200 text-gray-700 py-2 px-3 text-sm hover:bg-gray-300 transition-colors"
                         >
                             Annuler
                         </button>
@@ -55,7 +55,7 @@ const Add = ({ title, onAdd }) => {
     return (
         <div
             onClick={() => setIsFormOpen(true)}
-            className="apple-card bg-white border-2 border-dashed border-gray-300 p-4 hover:shadow-md hover:border-blue-400 transition-all duration-200 min-w-[280px] flex-shrink-0 cursor-pointer flex items-center justify-center"
+            className="apple-card bg-white border-2 border-dashed border-gray-300 p-5 hover:shadow-lg hover:border-blue-400 transition-all duration-200 w-full cursor-pointer flex items-center justify-center min-h-[200px]"
         >
             <div className="flex items-center gap-3">
                 <div className="flex items-center justify-center h-8 w-8 rounded-full bg-blue-50 text-blue-600">

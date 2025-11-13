@@ -13,20 +13,15 @@ const AuthInput = ({
     onSubmit,
     countryCode = "FR"
 }) => {
-    // État interne pour les composants non contrôlés
     const [internalValue, setInternalValue] = useState('');
 
-    // Utiliser la prop value si fournie, sinon l'état interne
     const isControlled = propValue !== undefined;
     const value = isControlled ? propValue : internalValue;
     const onChange = isControlled ? propOnChange : (e) => setInternalValue(e.target.value);
 
-    // Fonction pour formater le numéro de téléphone français
     const formatPhoneNumber = (input) => {
-        // Enlever tous les espaces et caractères non numériques
         const cleaned = input.replace(/\D/g, '');
 
-        // Formater selon le format français: X XX XX XX XX
         if (cleaned.length === 0) return '';
         if (cleaned.length <= 1) return cleaned;
         if (cleaned.length <= 3) return cleaned.slice(0, 1) + ' ' + cleaned.slice(1);
@@ -36,12 +31,10 @@ const AuthInput = ({
         return cleaned.slice(0, 1) + ' ' + cleaned.slice(1, 3) + ' ' + cleaned.slice(3, 5) + ' ' + cleaned.slice(5, 7) + ' ' + cleaned.slice(7, 9);
     };
 
-    // Gestionnaire de changement pour le téléphone
     const handlePhoneChange = (e) => {
         if (!onChange) return;
 
         const formatted = formatPhoneNumber(e.target.value);
-        // Créer un événement synthétique avec la valeur formatée
         const syntheticEvent = {
             ...e,
             target: {
@@ -52,7 +45,6 @@ const AuthInput = ({
         onChange(syntheticEvent);
     };
 
-    // Si c'est un input phone, on affiche avec le sélecteur de pays
     if (type === "phone") {
         return (
             <div className="relative">
@@ -149,7 +141,6 @@ const AuthInput = ({
             'July', 'August', 'September', 'October', 'November', 'December'
         ];
 
-        // Parse value if it's a string like "2000-05-15"
         let selectedMonth = '', selectedDay = '', selectedYear = '';
         if (value) {
             const parts = value.split('-');

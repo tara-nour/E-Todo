@@ -47,15 +47,15 @@ const Register = () => {
 
 
     return (
-        <section id="register" className="min-h-screen flex items-start justify-center overflow-hidden pt-28">
-            <div className="w-full max-w-md">
-                <h1 className="text-black text-[32px] font-semibold text-center mb-8 tracking-tight">
+        <section id="register" className="min-h-screen flex items-start justify-center overflow-hidden pt-16 sm:pt-20 md:pt-28 px-4">
+            <div className="w-full max-w-md px-4 sm:px-6">
+                <h1 className="text-black text-[24px] sm:text-[32px] font-semibold text-center mb-6 sm:mb-8 tracking-tight">
                 Sign up to a new Trellux Account
                 </h1>
 
                 <div className="relative h-[200px] mb-6">
                     <form className="space-y-4" onSubmit={submitAndSend}>
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <AuthInput
                                 type="text"
                                 placeholder="First Name"

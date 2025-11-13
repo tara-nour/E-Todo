@@ -83,9 +83,10 @@ const Board = () => {
     };
 
     return (
-        <section id = "board" className = "min-h-screen p-64 bg-gray-50">
-            <div className = "max-w-7xl mx-auto -my-40 px-6">
-                <div className="flex gap-4 pb-2 items-start">
+        <section id = "board" className = "min-h-screen py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-gray-50">
+            <div className = "max-w-7xl mx-auto">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 tracking-tight mb-8 sm:mb-10 md:mb-12">Board Demo</h1>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
                     {cards.map(card => (
                         <Card
                             key={card.id}

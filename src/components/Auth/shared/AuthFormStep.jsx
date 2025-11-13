@@ -2,7 +2,7 @@ import React from "react";
 
 const AuthFormStep = ({
   isActive,
-  direction = "left", // "left" ou "right"
+  direction = "left",
   children
 }) => {
   const slideClass = direction === "left"
