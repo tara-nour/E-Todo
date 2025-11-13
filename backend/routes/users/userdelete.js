@@ -1,7 +1,7 @@
 // routes/userdelete.js
 const express = require('express');
 const router = express.Router();
-const { getPool } = require('../server');
+const { getPool } = require('../../server'); 
 
 
 router.delete('/:id', async (req, res) => {

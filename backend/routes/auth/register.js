@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-
+const { getPool } = require('../../server'); 
 
 async function addUser(email, password, name, firstname) {
     try {

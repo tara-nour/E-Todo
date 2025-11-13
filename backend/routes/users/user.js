@@ -1,6 +1,6 @@
 const express =require("express");
 const router =express.Router();
-
+const { getPool } = require('../../server'); 
 
 async function getUserById(userId){
     try {

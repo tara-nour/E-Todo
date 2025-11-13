@@ -103,10 +103,10 @@ initDatabase().then(() => {
     app.use('/api/todos', postTodoRoutes);
     app.use('/api/todos', deleteTodoRoutes);
 
-    const userRoutes=require('./routes/user/user');
-    const userTodoRoutes=require('./routes/user/usertodo');
-    const userUpdateRoutes= require('./routes/user/userupdate');
-    const userDeleteRoutes=require('./routes/user/userdelete');
+    const userRoutes=require('./routes/users/user');
+    const userTodoRoutes=require('./routes/users/usertodo');
+    const userUpdateRoutes= require('./routes/users/userupdate');
+    const userDeleteRoutes=require('./routes/users/userdelete');
 
 
     app.use('/api/users', userRoutes);

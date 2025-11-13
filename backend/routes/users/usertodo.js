@@ -1,7 +1,7 @@
 
 const express = require('express');
 const router = express.Router();
-const { getPool } = require('../server'); 
+const { getPool } = require('../../server'); 
 
 
 router.get('/user/:userId', async (req, res) => {
