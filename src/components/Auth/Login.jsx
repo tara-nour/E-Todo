@@ -3,6 +3,7 @@ import AuthInput from "./shared/AuthInput";
 import AuthButton from "./shared/AuthButton";
 import AuthFormStep from "./shared/AuthFormStep";
 import { useNavigate } from "react-router-dom";
+import { setAuthData } from "../../utils/auth";
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -32,15 +33,14 @@ const Login = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
             });
-
             const data = await res.json();
             console.log('Réponse backend:', data);
 
             if (data.success) {
-                // alert('Connexion réussie !'); -> Remplacer par belle UI/UX
+                setAuthData(data.token, data.userId);
                 navigate('/settings');
             } else {
-                alert('Erreur : ' + data.message);
+                alert('err: ' + data.message);
             }
 
         } catch (err) {

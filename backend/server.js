@@ -1,18 +1,35 @@
-require('dotenv').config(); 
-const express = require('express');
-const cors = require('cors');
-const mysql = require('mysql2/promise');
+// require('dotenv').config();
+const path = require('path');
+const dotenv = require('dotenv').config({path: path.join(__dirname, '.env')})
+const express       = require('express');
+const cors          = require('cors');
+const mysql         = require('mysql2/promise');
+const jwt           = require('jsonwebtoken');
+const bcrypt        = require('bcryptjs');
+const app           = express();
 
-const app = express();
 app.use(cors());
 app.use(express.json());
 
 const dbConfig = {
-    host: 'localhost',
-    user: 'etodo_user',
-    password: 'test',
-    database: 'etodo'
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DATABASE
 };
+
+function generateToken(user) {
+    return jwt.sign(
+        { 
+            id: user.id, 
+            email: user.email
+        },
+        process.env.JWT_SECRET,
+        { 
+            expiresIn: process.env.JWT_EXPIRES_IN
+        }
+    );
+}
 
 /*
  * Fonction asynchrone se connectant à la db et créant la ou les tables nécessaires au bon déroulement du projet
@@ -22,7 +39,7 @@ async function initDatabase() {
     try {
         pool = mysql.createPool(dbConfig); // L'équivalent de createConnection en plus moderne 
         console.log("[*] Db connected successfully!");
-
+        // console.log(dotenv);
         await pool.execute(`
             CREATE TABLE IF NOT EXISTS user (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -56,9 +73,7 @@ async function initDatabase() {
 function getPool() {
     return pool;
 }
-module.exports = { getPool };
-
-
+module.exports = { getPool, generateToken };
 
 async function selectUser() {
     try {
@@ -72,7 +87,7 @@ async function selectUser() {
 
 // route de base
 app.get('/', (req, res) => {
-    res.send('hello world');
+    res.send('Its database here');
 });
 
 //  test 
@@ -84,8 +99,6 @@ app.get('/test', async (req, res) => {
         res.status(500).json({ error: 'Database error' });
     }
 });
-
-
 
 const PORT = 3000;
 initDatabase().then(() => {

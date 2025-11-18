@@ -1,12 +1,12 @@
-const express =require("express");
-const router =express.Router();
-const { getPool } = require('../../server'); 
+const express = require("express");
+const router = express.Router();
+const { getPool } = require('../../server');
+const { authenticateToken } = require('../../middlewares/auth'); 
 
 async function getUserById(userId){
     try {
         const {getPool}=require('../../server');
         const pool = getPool();
-
 
         const [rows] = await pool.execute(
             'SELECT id, email, password, name, firstname, created_at FROM user WHERE id = ?',
@@ -21,7 +21,7 @@ async function getUserById(userId){
     }
 }
 
-router.get('/:id', async (req, res) => {
+router.get('/:id', authenticateToken, async (req, res) => {
     try {
         const userId = req.params.id;
         console.log(`[*] Requête GET /user/${userId} reçue`);

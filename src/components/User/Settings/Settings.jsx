@@ -14,27 +14,64 @@
 // ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠲⢤⣀⣀⠀⢀⣀⣀⠤⠒⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 //              Faut refactoriser shallah
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { logout } from "../../../utils/auth";
 
 const Settings = () => {
   const navigate = useNavigate();
-
   const [notifications, setNotifications] = useState(true);
   const [emailNotifications, setEmailNotifications] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [autoSave, setAutoSave] = useState(true);
+  const [user, setUser] = useState(null);
 
-  // const handleLogout = async (e) => {
-  //   e.preventDefault();
-  //   try {
-  //     await logout();
-  //     console.log("Déconnexion réussie");
-  //     navigate("/");
-  //   } catch (err) {
-  //     console.log("Erreur de déconnexion : ", err);
-  //   }
-  // };
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const token = localStorage.getItem("token");
+      const userId = localStorage.getItem("userId");
+
+      if (!token) {
+        alert('Non connecté');
+        navigate('/');
+        return;
+      }
+
+      try {
+        const res = await fetch(`http://localhost:3000/api/users/${userId}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          setUser(data.user);
+        } else {
+          alert('Erreur de chargement des données');
+        }
+      } catch (err) {
+        console.error('Erreur:', err);
+        alert('Erreur de connexion au serveur');
+      }
+    };
+
+    fetchUserData();
+  }, [])
+
+  const handleLogout = async (e) => {
+    e.preventDefault();
+    try {
+        logout();
+        navigate('/');
+        setUser(null);
+    } catch (err) {
+        console.log("Erreur de déco: ", err);
+    }
+  }
 
   const Section = ({ title, children, delay = "0.1s" }) => (
     <div
@@ -131,13 +168,13 @@ const Settings = () => {
           <Item
             icon={<i className="fa-regular fa-user text-red text-lg" />}
             label="Nom d'utilisateur"
-            // value={user?.email || "Non connecté"}
+            value={user?.firstname + ' ' + user?.name || "Non connecté"}
           />
           <Divider />
           <Item
             icon={<i className="fa-regular fa-envelope text-white text-lg" />}
             label="Email"
-            // value={user?.email || "Non configuré"}
+            value={user?.email || "Non configuré"}
           />
         </Section>
 
@@ -207,7 +244,7 @@ const Settings = () => {
             icon={<i className="fa-solid fa-right-from-bracket text-white text-lg" />}
             label="Se déconnecter"
             danger
-            // onClick={handleLogout}
+            onClick={handleLogout}
           />
         </Section>
 
