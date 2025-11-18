@@ -12,7 +12,7 @@
 unit_test
 
 # Nodejs
-node_modules/
+#node_modules/
 ## ElectronJS
 dist/
 
