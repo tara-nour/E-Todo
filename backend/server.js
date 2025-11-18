@@ -108,19 +108,18 @@ initDatabase().then(() => {
     app.use('/api/auth', registerRoutes);
     app.use('/api/auth', loginRoutes);
 
-    const getTodoRoutes = require('./routes/todos/getTodo');
-    const postTodoRoutes = require('./routes/todos/Posttodo');
-    const deleteTodoRoutes = require('./routes/todos/deleteTodo'); 
+    const getTodoRoutes = require('./routes/tasks/getTask');
+    const postTodoRoutes = require('./routes/tasks/postTask');
+    const deleteTodoRoutes = require('./routes/tasks/deleteTask'); 
 
     app.use('/api/todos', getTodoRoutes);
     app.use('/api/todos', postTodoRoutes);
     app.use('/api/todos', deleteTodoRoutes);
 
-    const userRoutes=require('./routes/users/user');
-    const userTodoRoutes=require('./routes/users/usertodo');
-    const userUpdateRoutes= require('./routes/users/userupdate');
-    const userDeleteRoutes=require('./routes/users/userdelete');
-
+    const userRoutes=require('./routes/users/getUser');
+    const userTodoRoutes=require('./routes/users/getUserTasks');
+    const userUpdateRoutes= require('./routes/users/updateUser');
+    const userDeleteRoutes=require('./routes/users/deleteUser');
 
     app.use('/api/users', userRoutes);
     app.use('/api/users', userTodoRoutes);
