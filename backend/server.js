@@ -1,18 +1,35 @@
-require('dotenv').config(); 
-const express = require('express');
-const cors = require('cors');
-const mysql = require('mysql2/promise');
+// require('dotenv').config();
+const path = require('path');
+const dotenv = require('dotenv').config({path: path.join(__dirname, '.env')})
+const express       = require('express');
+const cors          = require('cors');
+const mysql         = require('mysql2/promise');
+const jwt           = require('jsonwebtoken');
+const bcrypt        = require('bcryptjs');
+const app           = express();
 
-const app = express();
 app.use(cors());
 app.use(express.json());
 
 const dbConfig = {
-    host: 'localhost',
-    user: 'etodo_user',
-    password: 'test',
-    database: 'etodo'
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DATABASE
 };
+
+function generateToken(user) {
+    return jwt.sign(
+        { 
+            id: user.id, 
+            email: user.email
+        },
+        process.env.JWT_SECRET,
+        { 
+            expiresIn: process.env.JWT_EXPIRES_IN
+        }
+    );
+}
 
 /*
  * Fonction asynchrone se connectant à la db et créant la ou les tables nécessaires au bon déroulement du projet
@@ -22,7 +39,7 @@ async function initDatabase() {
     try {
         pool = mysql.createPool(dbConfig); // L'équivalent de createConnection en plus moderne 
         console.log("[*] Db connected successfully!");
-
+        // console.log(dotenv);
         await pool.execute(`
             CREATE TABLE IF NOT EXISTS user (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -56,9 +73,7 @@ async function initDatabase() {
 function getPool() {
     return pool;
 }
-module.exports = { getPool };
-
-
+module.exports = { getPool, generateToken };
 
 async function selectUser() {
     try {
@@ -72,7 +87,7 @@ async function selectUser() {
 
 // route de base
 app.get('/', (req, res) => {
-    res.send('hello world');
+    res.send('Its database here');
 });
 
 //  test 
@@ -85,8 +100,6 @@ app.get('/test', async (req, res) => {
     }
 });
 
-
-
 const PORT = 3000;
 initDatabase().then(() => {
     const registerRoutes = require('./routes/auth/register');
@@ -95,19 +108,18 @@ initDatabase().then(() => {
     app.use('/api/auth', registerRoutes);
     app.use('/api/auth', loginRoutes);
 
-    const getTodoRoutes = require('./routes/todos/getTodo');
-    const postTodoRoutes = require('./routes/todos/Posttodo');
-    const deleteTodoRoutes = require('./routes/todos/deleteTodo'); 
+    const getTodoRoutes = require('./routes/tasks/getTask');
+    const postTodoRoutes = require('./routes/tasks/postTask');
+    const deleteTodoRoutes = require('./routes/tasks/deleteTask'); 
 
     app.use('/api/todos', getTodoRoutes);
     app.use('/api/todos', postTodoRoutes);
     app.use('/api/todos', deleteTodoRoutes);
 
-    const userRoutes=require('./routes/users/user');
-    const userTodoRoutes=require('./routes/users/usertodo');
-    const userUpdateRoutes= require('./routes/users/userupdate');
-    const userDeleteRoutes=require('./routes/users/userdelete');
-
+    const userRoutes=require('./routes/users/getUser');
+    const userTodoRoutes=require('./routes/users/getUserTasks');
+    const userUpdateRoutes= require('./routes/users/updateUser');
+    const userDeleteRoutes=require('./routes/users/deleteUser');
 
     app.use('/api/users', userRoutes);
     app.use('/api/users', userTodoRoutes);
