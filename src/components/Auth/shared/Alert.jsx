@@ -32,7 +32,6 @@ export function AlertWarning({message, type="warning"}) {
     );
 }
 
-
 const colors = {
     info: "grey",
     error: "red",
