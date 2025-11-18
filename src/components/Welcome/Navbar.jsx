@@ -1,11 +1,33 @@
-import React, { useEffect, useState } from "react";
+import React, { useActionState, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ListElement from "./ListElement";
+import { fetchUserData, isLoggedIn, onAuthChange } from "../../utils/auth";
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
-    
+    const [loggedIn, setLoggedIn] = useState(isLoggedIn());
+    const [initials, setInitials] = useState("JL");
+
+    useEffect(() => {
+        const loadUserData = async () => {
+            if (loggedIn) {
+                const user = await fetchUserData();
+                if (user && user.name) {
+                    const nameParts = user.name.split(' ');
+                    const firstNameParts = user.firstname.split(' ');
+
+                    const firstInitial = nameParts[0]?.charAt(0).toUpperCase();
+                    const lastInitial = firstNameParts[0]?.charAt(0).toUpperCase();
+                    
+                    setInitials(lastInitial + firstInitial);
+                }
+            }
+        };
+
+        loadUserData();
+    }, [loggedIn]);
+
     useEffect(() => {
         const handleScroll = () => {
             if (window.scrollY > 50) {
@@ -17,6 +39,14 @@ const Navbar = () => {
 
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    useEffect(() => {
+        const unsubscribe = onAuthChange(() => {
+            setLoggedIn(isLoggedIn());
+        });
+
+        return unsubscribe;
     }, []);
 
     return (
@@ -34,12 +64,25 @@ const Navbar = () => {
         >
           Trellux
         </Link>
-
         <ul className="nav-menu hidden md:flex gap-8 list-none m-0 p-0 items-center">
-          <ListElement to="/board">Demo</ListElement>
-          <ListElement to="/dashboard">Dashboard</ListElement>
-          <ListElement to="/login">Login</ListElement>
-          <ListElement to="/register">Register</ListElement>
+          {loggedIn ? (
+            <>
+                <ListElement to="/dashboard">Dashboard</ListElement>
+                <Link to = "/settings">
+                <li className="flex items-center">
+                    <div className="relative inline-flex items-center justify-center w-6 h-6 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
+                    <span className="font-medium text-xs text-gray-600 dark:text-gray-300">{initials}</span>
+                    </div>
+                </li>
+            </Link>
+            </>
+          ) : (
+            <>
+              <ListElement to="/board">Demo</ListElement>
+              <ListElement to="/login">Login</ListElement>
+              <ListElement to="/register">Register</ListElement>
+            </>
+          )}
         </ul>
 
         <div

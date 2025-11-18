@@ -3,6 +3,7 @@ import AuthInput from "./shared/AuthInput";
 import AuthButton from "./shared/AuthButton";
 import AuthFormStep from "./shared/AuthFormStep";
 import { useNavigate } from "react-router-dom";
+import { setAuthData } from "../../utils/auth";
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -24,15 +25,28 @@ const Login = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Login:", { email, password });
+        // console.log("Login:", { email, password });
 
         try {
-            // TODO: Implémenter la logique de connexion
-            console.log("Connexion réussie");
-            navigate('/dashboard');
+            const res = await fetch('http://localhost:3000/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await res.json();
+            // console.log('Réponse backend:', data);
+
+            if (data.success) {
+                setAuthData(data.token, data.userId);
+                navigate('/settings');
+            } else {
+                alert('err: ' + data.message);
+            }
+
         } catch (err) {
-            console.error("Erreur de connexion : ", err.message);
-            alert(err.message);
+            console.error("Erreur de connexion : ", err);
+            alert('Impossible de se connecter, vérifie le serveur ou les champs');
         }
     };
 
