@@ -17,7 +17,6 @@ const Register = () => {
         e.preventDefault();
 
         try {
-
             const res = await fetch('http://localhost:3000/api/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -30,7 +29,7 @@ const Register = () => {
             });
 
             const data = await res.json();
-            console.log('Réponse backend:', data);
+            // console.log('Réponse backend:', data);
 
             if(data.success) {
                 alert('Inscription réussie !');
