@@ -180,18 +180,7 @@ const Settings = () => {
 
         {/* Notifications */}
         <Section title="Notifications" delay="0.2s">
-          <Item
-            icon={<i className="fa-regular fa-bell text-white text-lg" />}
-            label="Notifications push"
-            description="Recevoir des notifications sur votre appareil"
-            action={
-              <Toggle
-                checked={notifications}
-                onChange={(e) => setNotifications(e.target.checked)}
-              />
-            }
-          />
-          <Divider />
+
           <Item
             icon={<i className="fa-regular fa-envelope-open text-white text-lg" />}
             label="Notifications par email"
@@ -218,18 +207,7 @@ const Settings = () => {
               />
             }
           />
-          <Divider />
-          <Item
-            icon={<i className="fa-regular fa-floppy-disk text-white text-lg" />}
-            label="Sauvegarde automatique"
-            description="Sauvegarder automatiquement vos modifications"
-            action={
-              <Toggle
-                checked={autoSave}
-                onChange={(e) => setAutoSave(e.target.checked)}
-              />
-            }
-          />
+          {/* <Divider /> */}
         </Section>
 
         {/* Compte */}
