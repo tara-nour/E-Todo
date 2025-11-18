@@ -1,0 +1,45 @@
+const express = require('express');
+const router = express.Router();
+const { getPool } = require('../../server'); 
+
+async function addTodo(userId, title, description, dueTime, status) {
+    try {
+        const pool = getPool();
+        const [result] = await pool.execute(
+            'INSERT INTO todo(title, description, due_time, status, user_id) VALUES(?, ?, ?, ?, ?)',
+            [title, description || '', dueTime || null, status || 'not started', userId]
+        );
+        return result;
+    } catch (err) {
+        console.error("[!] Database error (addTodo):", err);
+        throw err;
+    }
+}
+
+router.post('/', async (req, res) => {
+    try {
+        const { userId, title, description, dueTime, status } = req.body;
+
+        // Validation
+        if (!userId || !title || !dueTime) {
+            return res.status(400).json({
+                success: false,
+                message: "Champs requis manquants : userId, title, ou dueTime."
+            });
+        }
+
+        const result = await addTodo(userId, title, description, dueTime, status);
+
+        res.json({
+            success: true,
+            todoId: result.insertId,
+            message: 'Todo created successfully'
+        });
+    } catch (err) {
+        res.status(500).json({ 
+            success: false,
+            message: 'Failed to create todo: ' + err.message 
+        });
+    }
+});
+module.exports = router;
