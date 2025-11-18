@@ -21,10 +21,6 @@ const Navbar = () => {
                     const lastInitial = firstNameParts[0]?.charAt(0).toUpperCase();
                     
                     setInitials(lastInitial + firstInitial);
-                    
-                    console.log(firstInitial);
-                    console.log(lastInitial);
-                    console.log(initials);
                 }
             }
         };

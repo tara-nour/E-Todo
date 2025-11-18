@@ -29,7 +29,7 @@ const Register = () => {
             });
 
             const data = await res.json();
-            console.log('Réponse backend:', data);
+            // console.log('Réponse backend:', data);
 
             if(data.success) {
                 alert('Inscription réussie !');

@@ -1,14 +1,17 @@
-const express = require('express');
-const router = express.Router();
-const { getPool } = require('../../server'); 
+const express       = require('express');
+const router        = express.Router();
+const { getPool }   = require('../../server'); 
+const bcrypt        = require('bcryptjs');
 
 async function addUser(email, password, name, firstname) {
     try {
-        const pool = getPool();
-        
+        const pool      = getPool();
+        const salt      = await bcrypt.genSalt(10);
+        const secPass   = await bcrypt.hash(password, salt); 
+
         const [result] = await pool.execute(
             'INSERT INTO user (email, password, name, firstname) VALUES (?, ?, ?, ?)',
-            [email, password, name, firstname]
+            [email, secPass, name, firstname]
         );
         return result;
     } catch (err) {

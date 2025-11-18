@@ -25,7 +25,7 @@ const Login = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Login:", { email, password });
+        // console.log("Login:", { email, password });
 
         try {
             const res = await fetch('http://localhost:3000/api/auth/login', {
@@ -33,8 +33,9 @@ const Login = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
             });
+
             const data = await res.json();
-            console.log('Réponse backend:', data);
+            // console.log('Réponse backend:', data);
 
             if (data.success) {
                 setAuthData(data.token, data.userId);
