@@ -33,7 +33,7 @@ const Register = () => {
 
             if(data.success) {
                 alert('Inscription réussie !');
-                navigate('/dashboard');
+                navigate('/login');
             } else {
                 alert('Erreur : ' + data.message);
             }
