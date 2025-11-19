@@ -17,47 +17,51 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../../utils/auth";
+import ModalNames from "./Modals/ModalNames"
+import ModalEmails from "./Modals/ModalEmail";
 
 const Settings = () => {
-  const navigate = useNavigate();
-  const [notifications, setNotifications] = useState(true);
-  const [emailNotifications, setEmailNotifications] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
-  const [autoSave, setAutoSave] = useState(true);
-  const [user, setUser] = useState(null);
+    const navigate = useNavigate();   
+    const [newUsername, setNewUsername]                 = useState('');  
+    const [newMail, setNewMail]                         = useState('');
+    const [emailNotifications, setEmailNotifications]   = useState(false);
+    const [darkMode, setDarkMode]                       = useState(false);
+    const [user, setUser]                               = useState(null);
+    const [isModalNameOpen, setModalNameOpen]           = useState(false);
+    const [isModalMailOpen, setModalMailOpen]           = useState(false);
 
-  useEffect(() => {
-    const fetchUserData = async () => {
-      const token = localStorage.getItem("token");
-      const userId = localStorage.getItem("userId");
+    useEffect(() => {
+        const fetchUserData = async () => {
+        const token = localStorage.getItem("token");
+        const userId = localStorage.getItem("userId");
 
-      if (!token) {
-        alert('Non connecté');
-        navigate('/');
-        return;
-      }
-
-      try {
-        const res = await fetch(`http://localhost:3000/api/users/${userId}`, {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          }
-        });
-
-        const data = await res.json();
-
-        if (data.success) {
-          setUser(data.user);
-        } else {
-          alert('Erreur de chargement des données');
+        if (!token) {
+            alert('Non connecté');
+            navigate('/');
+            return;
         }
-      } catch (err) {
-        console.error('Erreur:', err);
-        alert('Erreur de connexion au serveur');
-      }
-    };
+
+        try {
+            const res = await fetch(`http://localhost:3000/api/users/${userId}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+            setUser(data.user);
+            } else {
+            alert('Erreur de chargement des données');
+            }
+        } catch (err) {
+            console.error('Erreur:', err);
+            alert('Erreur de connexion au serveur');
+        }
+        };
 
     fetchUserData();
   }, [])
@@ -166,12 +170,14 @@ const Settings = () => {
         {/* Section Profil */}
         <Section title="Profil" delay="0.1s">
           <Item
+            onClick={() => setModalNameOpen(true)}
             icon={<i className="fa-regular fa-user text-red text-lg" />}
             label="Nom d'utilisateur"
             value={user?.firstname + ' ' + user?.name || "Non connecté"}
           />
           <Divider />
           <Item
+            onClick={() => setModalMailOpen(true)}
             icon={<i className="fa-regular fa-envelope text-white text-lg" />}
             label="Email"
             value={user?.email || "Non configuré"}
@@ -232,6 +238,20 @@ const Settings = () => {
           <p>© 2024 Tous droits réservés</p>
         </div>
       </div>
+
+    <ModalNames
+        isOpen={isModalNameOpen}
+        onClose={() => setModalNameOpen(false)}
+        user={user}
+        setUser={setUser}
+    />
+    <ModalEmails
+        isOpen={isModalMailOpen}
+        onClose={() => setModalMailOpen(false)}
+        email={newMail}
+        setEmail={setNewMail}
+    />
+
     </div>
   );
 };

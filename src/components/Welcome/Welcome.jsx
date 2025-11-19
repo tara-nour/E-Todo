@@ -19,10 +19,9 @@ const Welcome = () => {
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20">
                         <Link
                             to="/register"
+                            className="text-[#06c] hover:underline text-[21px] font-normal"
                         >
-                            <a className="text-[#06c] hover:underline text-[21px] font-normal">
-                                Get started →
-                            </a>
+                            Get started →
                         </Link>
                     </div>
                 </div>
@@ -157,12 +156,11 @@ const Welcome = () => {
                     <p className="text-lg sm:text-xl md:text-2xl text-gray-600 font-normal mb-8 sm:mb-10 leading-[1.4]">
                         Free for 14 days. No credit card required.
                     </p>
-                    <Link 
-                        to = "/register"
+                    <Link
+                        to="/register"
+                        className="text-[#06c] hover:underline text-lg sm:text-[21px] font-normal"
                     >
-                        <a className="text-[#06c] hover:underline text-lg sm:text-[21px] font-normal">
-                            Get started →
-                        </a>
+                        Get started →
                     </Link>
                 </div>
             </section>
