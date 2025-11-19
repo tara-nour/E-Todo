@@ -1,0 +1,24 @@
+const express = require('express');
+const router = express.Router();
+
+// Auth routes
+router.use('/auth', require('./auth/register'));
+router.use('/auth', require('./auth/login'));
+
+// Todo routes
+router.use('/todos', require('./tasks/getTask'));
+router.use('/todos', require('./tasks/postTask'));
+router.use('/todos', require('./tasks/deleteTask'));
+
+// User routes
+router.use('/users', require('./users/getUser'));
+router.use('/users', require('./users/getUserTasks'));
+router.use('/users', require('./users/updateUser'));
+router.use('/users', require('./users/deleteUser'));
+
+// Project routes
+router.use('/projects', require('./projects/getAllProjects'));
+router.use('/projects', require('./projects/postProject'));
+router.use('/projects', require('./projects/getProject'));
+
+module.exports = router;
