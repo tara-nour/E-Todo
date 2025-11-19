@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getPool } = require('../../server'); 
-
+const { authenticateToken } = require('../../middlewares/auth');
 
 async function editTodo(id, title, description, dueTime, status) {
     try {
@@ -18,7 +18,7 @@ async function editTodo(id, title, description, dueTime, status) {
 }
 
 
-router.put('/:id', async (req, res) => {
+router.put('/:id', authenticateToken, async (req, res) => {
     const id = Number(req.params.id);
     const { title, description, dueTime, status } = req.body;
 

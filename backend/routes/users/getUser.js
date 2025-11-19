@@ -5,7 +5,7 @@ const { authenticateToken } = require('../../middlewares/auth');
 
 async function getUserById(userId){
     try {
-        const {getPool}=require('../../server');
+        const {getPool} = require('../../server');
         const pool = getPool();
 
         const [rows] = await pool.execute(
@@ -23,7 +23,7 @@ async function getUserById(userId){
 
 router.get('/:id', authenticateToken, async (req, res) => {
     try {
-        const userId = req.params.id;
+        const userId = req.user.id;
         console.log(`[*] Requête GET /user/${userId} reçue`);
 
         const rows = await getUserById(userId);
