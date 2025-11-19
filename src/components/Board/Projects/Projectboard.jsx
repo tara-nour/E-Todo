@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { projectService } from '../../services/projects/projectService';
-import ProjectCard from "../Card/ProjectCard";
-import AddButton from "../Buttons/AddButton"
+import { projectService } from '../../../services/projects/projectService';
+import ProjectCard from "../../Card/ProjectCard";
+import AddButton from "../../Buttons/AddButton"
 
 const Dashboard = () => {
     const [projects, setProjects] = useState([]);
@@ -90,7 +90,8 @@ const Dashboard = () => {
                                 key={project.id}
                                 title={project.title}
                                 image={project.image}
-                                linkTo={project.linkTo}
+                                // linkTo={`/board/${project.id}`}
+                                linkTo={`/board`}
                                 onDelete={() => handleDeleteProject(project.id)}
                             />
                         ))
