@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import Card from '../Card/Card'
-import Add from "../Card/Add"
+import Card from '../../Card/Card'
+import Add from "../../Card/Add"
 
 const Board = () => {
     const [cards, setCards] = useState([

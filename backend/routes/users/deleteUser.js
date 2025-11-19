@@ -2,12 +2,12 @@
 const express = require('express');
 const router = express.Router();
 const { getPool } = require('../../server'); 
+const { authenticateToken } = require('../../middlewares/auth');
 
-
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authenticateToken, async (req, res) => {
     try {
         const pool = getPool();
-        const userId = req.params.id;
+        const userId = req.user.id;
 
         const [existingUser] = await pool.execute(
             'SELECT * FROM user WHERE id = ?',

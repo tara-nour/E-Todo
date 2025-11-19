@@ -31,15 +31,11 @@ function generateToken(user) {
     );
 }
 
-/*
- * Fonction asynchrone se connectant à la db et créant la ou les tables nécessaires au bon déroulement du projet
- */
 let pool;
 async function initDatabase() {
     try {
-        pool = mysql.createPool(dbConfig); // L'équivalent de createConnection en plus moderne 
+        pool = mysql.createPool(dbConfig); 
         console.log("[*] Db connected successfully!");
-        // console.log(dotenv);
         await pool.execute(`
             CREATE TABLE IF NOT EXISTS user (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -59,6 +55,18 @@ async function initDatabase() {
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 due_time DATETIME NULL,
                 status ENUM('not started', 'todo', 'in progress', 'done') DEFAULT 'not started',
+                user_id INT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+            );
+        `);
+
+        await pool.execute(`
+            CREATE TABLE IF NOT EXISTS project (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                title VARCHAR(255) NOT NULL,
+                image VARCHAR(255),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                due_time DATETIME NULL,
                 user_id INT NOT NULL,
                 FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
             );
@@ -102,32 +110,10 @@ app.get('/test', async (req, res) => {
 
 const PORT = 3000;
 initDatabase().then(() => {
-    const registerRoutes = require('./routes/auth/register');
-    const loginRoutes = require('./routes/auth/login');
-
-    app.use('/api/auth', registerRoutes);
-    app.use('/api/auth', loginRoutes);
-
-    const getTodoRoutes = require('./routes/tasks/getTask');
-    const postTodoRoutes = require('./routes/tasks/postTask');
-    const deleteTodoRoutes = require('./routes/tasks/deleteTask'); 
-
-    app.use('/api/todos', getTodoRoutes);
-    app.use('/api/todos', postTodoRoutes);
-    app.use('/api/todos', deleteTodoRoutes);
-
-    const userRoutes=require('./routes/users/getUser');
-    const userTodoRoutes=require('./routes/users/getUserTasks');
-    const userUpdateRoutes= require('./routes/users/updateUser');
-    const userDeleteRoutes=require('./routes/users/deleteUser');
-
-    app.use('/api/users', userRoutes);
-    app.use('/api/users', userTodoRoutes);
-    app.use('/api/users', userUpdateRoutes);
-    app.use('/api/users', userDeleteRoutes);
+    app.use('/api', require('./routes'));
 
     app.listen(PORT, () => {
         console.log(`[*] Server running on http://localhost:${PORT}`);
-        console.log('[*] Routes chargées : /api/auth/register, /api/auth/login, /api/todos');
+        console.log('[*] Routes chargées : /api/auth, /api/todos, /api/users, /api/projects');
     });
 });

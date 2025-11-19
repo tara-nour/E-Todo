@@ -1,11 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const { getPool } = require('../../server'); 
+const { authenticateToken } = require('../../middlewares/auth');
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authenticateToken, async (req, res) => {
     try {
         const pool = getPool();
-        const [result] = await pool.execute('DELETE FROM todo WHERE id = ?', [req.params.id]);
+        const [result] = await pool.execute(
+            'DELETE FROM todo WHERE id = ?', [req.params.id, req.user.id]);
 
         if (result.affectedRows === 0) {
             return res.status(404).json({ error: 'Todo not found' });
@@ -17,7 +19,7 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
-router.get('/', async (req, res) => {
+router.get('/', authenticateToken, async (req, res) => {
     try {
         const pool = getPool();
         const [rows] = await pool.execute('SELECT * FROM todo');

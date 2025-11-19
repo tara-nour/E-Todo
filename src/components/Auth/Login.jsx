@@ -39,7 +39,7 @@ const Login = () => {
 
             if (data.success) {
                 setAuthData(data.token, data.userId);
-                navigate('/settings');
+                navigate('/dashboard');
             } else {
                 alert('err: ' + data.message);
             }

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Welcome = () => {
     return (
@@ -16,9 +17,12 @@ const Welcome = () => {
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20">
-                        <a href="#start" className="text-[#06c] hover:underline text-[21px] font-normal">
+                        <Link
+                            to="/register"
+                            className="text-[#06c] hover:underline text-[21px] font-normal"
+                        >
                             Get started →
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
@@ -152,9 +156,12 @@ const Welcome = () => {
                     <p className="text-lg sm:text-xl md:text-2xl text-gray-600 font-normal mb-8 sm:mb-10 leading-[1.4]">
                         Free for 14 days. No credit card required.
                     </p>
-                    <a href="#start" className="text-[#06c] hover:underline text-lg sm:text-[21px] font-normal">
+                    <Link
+                        to="/register"
+                        className="text-[#06c] hover:underline text-lg sm:text-[21px] font-normal"
+                    >
                         Get started →
-                    </a>
+                    </Link>
                 </div>
             </section>
 

@@ -1,15 +1,15 @@
 
 const express = require('express');
 const router = express.Router();
-const { getPool } = require('../../server'); 
+const { getPool } = require('../../server');
+const { authenticateToken } = require('../../middlewares/auth');
 
-router.put('/:id', async (req, res) => {
+router.put('/:id', authenticateToken, async (req, res) => {
     try {
         const pool = getPool();
-        const userId = req.params.id;
+        const userId = req.user.id;
         const { email, name, firstname, password } = req.body;
 
-    
         const [existingUser] = await pool.execute(
             'SELECT * FROM user WHERE id = ?',
             [userId]
@@ -21,7 +21,6 @@ router.put('/:id', async (req, res) => {
                 message: 'Utilisateur introuvable'
             });
         }
-
         
         await pool.execute(
             `UPDATE user

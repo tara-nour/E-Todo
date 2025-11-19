@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getPool } = require('../../server'); 
+const { authenticateToken } = require('../../middlewares/auth');
 
 async function addTodo(userId, title, description, dueTime, status) {
     try {
@@ -16,19 +17,19 @@ async function addTodo(userId, title, description, dueTime, status) {
     }
 }
 
-router.post('/', async (req, res) => {
+router.post('/', authenticateToken, async (req, res) => {
     try {
         const { userId, title, description, dueTime, status } = req.body;
 
         // Validation
-        if (!userId || !title || !dueTime) {
+        if (!title || !dueTime) {
             return res.status(400).json({
                 success: false,
                 message: "Champs requis manquants : userId, title, ou dueTime."
             });
         }
 
-        const result = await addTodo(userId, title, description, dueTime, status);
+        const result = await addTodo(req.user.id, title, description, dueTime, status);
 
         res.json({
             success: true,

@@ -1,10 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const { getPool } = require('../../server'); 
+const { authenticateToken } = require('../../middlewares/auth');
 
-
-
-router.get('/:id', async (req, res) => {
+router.get('/:id', authenticateToken, async (req, res) => {
     try {
         const pool = getPool();
         const [rows] = await pool.execute('SELECT * FROM todo WHERE id = ?', [req.params.id]);
