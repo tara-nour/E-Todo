@@ -9,6 +9,7 @@ router.use('/auth', require('./auth/login'));
 router.use('/todos', require('./tasks/getTask'));
 router.use('/todos', require('./tasks/postTask'));
 router.use('/todos', require('./tasks/deleteTask'));
+router.use('/todos', require('./tasks/getTasksByProject'));
 
 // User routes
 router.use('/users', require('./users/getUser'));

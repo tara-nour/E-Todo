@@ -90,8 +90,7 @@ const Dashboard = () => {
                                 key={project.id}
                                 title={project.title}
                                 image={project.image}
-                                // linkTo={`/board/${project.id}`}
-                                linkTo={`/board`}
+                                linkTo={`/board/${project.id}`}
                                 onDelete={() => handleDeleteProject(project.id)}
                             />
                         ))

@@ -16,8 +16,7 @@ function AnimatedRoutes() {
         <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
                 <Route path="/" element={<PageTransition><Welcome /></PageTransition>} />
-                {/* <Route path="/board/:projectId" element={<PageTransition><Board /></PageTransition>} /> */}
-                <Route path="/board" element={<PageTransition><Board /></PageTransition>} />
+                <Route path="/board/:projectId" element={<PageTransition><Board /></PageTransition>} />
                 <Route path="/dashboard" element={<PageTransition><Dashboard /></PageTransition>} />
                 <Route path ="/login" element={<PageTransition><Login /></PageTransition>} />
                 <Route path ="/register" element={<PageTransition><Register /></PageTransition>} />
