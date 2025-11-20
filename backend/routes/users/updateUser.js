@@ -21,12 +21,43 @@ router.put('/:id', authenticateToken, async (req, res) => {
                 message: 'Utilisateur introuvable'
             });
         }
-        
+
+        // Construire la requête dynamiquement selon les champs fournis
+        const updates = [];
+        const values = [];
+
+        if (email !== undefined && email !== null) {
+            updates.push('email = ?');
+            values.push(email);
+        }
+        if (name !== undefined && name !== null) {
+            updates.push('name = ?');
+            values.push(name);
+        }
+        if (firstname !== undefined && firstname !== null) {
+            updates.push('firstname = ?');
+            values.push(firstname);
+        }
+        if (password !== undefined && password !== null) {
+            updates.push('password = ?');
+            values.push(password);
+        }
+
+        if (updates.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Aucun champ à mettre à jour'
+            });
+        }
+
+        values.push(userId);
+
+        console.log('[DEBUG] Updates:', updates);
+        console.log('[DEBUG] Values:', values);
+
         await pool.execute(
-            `UPDATE user
-             SET email = ?, name = ?, firstname = ?, password = ?
-             WHERE id = ?`,
-            [email, name, firstname, password, userId]
+            `UPDATE user SET ${updates.join(', ')} WHERE id = ?`,
+            values
         );
 
         console.log(`[*] Utilisateur ${userId} mis à jour avec succès`);

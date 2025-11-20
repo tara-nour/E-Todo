@@ -248,8 +248,8 @@ const Settings = () => {
     <ModalEmails
         isOpen={isModalMailOpen}
         onClose={() => setModalMailOpen(false)}
-        email={newMail}
-        setEmail={setNewMail}
+        user={user}
+        setUser={setUser}
     />
 
     </div>
