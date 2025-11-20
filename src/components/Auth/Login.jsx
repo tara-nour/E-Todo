@@ -4,6 +4,8 @@ import AuthButton from "./shared/AuthButton";
 import AuthFormStep from "./shared/AuthFormStep";
 import { useNavigate } from "react-router-dom";
 import { setAuthData } from "../../utils/auth";
+import {toast, ToastContainer} from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -46,7 +48,7 @@ const Login = () => {
 
         } catch (err) {
             console.error("Erreur de connexion : ", err);
-            alert('Impossible de se connecter, vérifie le serveur ou les champs');
+            toast.error('Impossible de se connecter, vérifie le serveur ou les champs');
         }
     };
 
@@ -122,6 +124,10 @@ const Login = () => {
                         Don't have a Trellux account? Create yours now.
                     </button>
                 </div>
+                <ToastContainer
+                    position="top-right"
+                    pauseOnHover
+                />
             </div>
         </section>
     );

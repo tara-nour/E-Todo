@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import AuthInput from "./shared/AuthInput";
 import AuthButton from "./shared/AuthButton";
 import { useNavigate } from "react-router-dom";
+import {toast, ToastContainer} from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Register = () => {
     const [firstName, setFirstName] = useState('');
@@ -35,12 +37,12 @@ const Register = () => {
                 alert('Inscription réussie !');
                 navigate('/login');
             } else {
-                alert('Erreur : ' + data.message);
+                toast.error('Erreur : ' + data.message);
             }
 
         } catch (err) {
             console.error('Erreur inscription:', err);
-            alert('Impossible de s’inscrire, vérifie les champs ou le serveur.');
+            toast.error('Impossible de s’inscrire, vérifie les champs ou le serveur.');
         }
     };
 
@@ -117,6 +119,10 @@ const Register = () => {
                         </AuthButton>
                     </form>
                 </div>
+                <ToastContainer
+                    position="top-right"
+                    pauseOnHover
+                 />
             </div>
         </section>
     );
