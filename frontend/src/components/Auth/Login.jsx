@@ -3,6 +3,7 @@ import AuthInput from "./shared/AuthInput";
 import AuthButton from "./shared/AuthButton";
 import AuthFormStep from "./shared/AuthFormStep";
 import { useNavigate } from "react-router-dom";
+import {toast} from "react-toastify";
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -37,10 +38,10 @@ const Login = () => {
             console.log('Réponse backend:', data);
 
             if (data.success) {
-                // alert('Connexion réussie !'); -> Remplacer par belle UI/UX
+                toast.success('Connexion réussie !'); 
                 navigate('/settings');
             } else {
-                alert('Erreur : ' + data.message);
+                toast.error('Erreur : ' + data.message); 
             }
 
         } catch (err) {
