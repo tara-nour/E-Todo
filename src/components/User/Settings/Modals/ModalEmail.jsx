@@ -1,14 +1,23 @@
 import { useState } from "react";
+import { userService } from '../../../../services/user/userService';
 
-const ModalEmails = ({ isOpen, onClose, email, setEmail }) => {
+const ModalEmails = ({ isOpen, onClose, user, setUser }) => {
+    const [email, setEmail] = useState(user?.email || '');
+
     if (!isOpen) return null;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-
-        // Todo: api
-        // console.log("maj email");
-        onClose();
+        try {
+            await userService.updateEmail(user.id, email);
+            setUser({
+                ...user,
+                email
+            });
+            onClose();
+        } catch (err) {
+            console.log('[!] Erreur dans la mise à jour de l\'email.', err);
+        }
     }
     return (
         <div

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { userService } from '../../../../services/user/userService';
 
 const ModalNames = ({ isOpen, onClose, user, setUser }) => {
     const [firstname, setFirstname] = useState(user?.firstname || '');
@@ -8,17 +9,17 @@ const ModalNames = ({ isOpen, onClose, user, setUser }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-
-        // TODO: api
-        // console.log('maj:', { firstname, lastname });
-
-        setUser({
-            ...user,
-            firstname,
-            name: lastname
-        });
-
-        onClose();
+        try {
+            await userService.updateProfile(user.id, firstname, lastname);
+            setUser({
+                ...user,
+                firstname,
+                name: lastname
+            });
+            onClose();
+        } catch (err) {
+            console.log('[!] Erreur dans la mise à jour des infos.', err);
+        }
     };
 
     return (
