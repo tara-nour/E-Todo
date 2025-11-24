@@ -11,7 +11,7 @@ export const getAuthHeaders = () => {
 export const handleResponse = async (response) => {
     if(!response.ok) {
         const error = await response.json().catch(() => ({}));
-        throw new Error(error.message || 'Req failed');
+        throw new Error(error.message || error.error || 'Req failed');
     }
     return response.json();
 }

@@ -1,22 +1,21 @@
-// services/tasks/taskService.js
-
 import { API_URL, getAuthHeaders, handleResponse } from '../api';
 
 export const taskService = {
 
-    // Récupérer les tâches d'un projet
+    // get task of a project
     async getByProject(projectId) {
-        const url = `${API_URL}/todos/project/${projectId}`; // <--- correspond à votre route backend
+        const url = `${API_URL}/todos/project/${projectId}`;
         const response = await fetch(url, {
-        method: "GET",
-        headers: getAuthHeaders(),
+            method: "GET",
+            headers: getAuthHeaders(),
         });
 
-    const data = await handleResponse(response); // data = { success, todos, project }
-    // Retourner seulement le tableau de todos attendu par Taskboard
-    return data.todos || [];
-  },
-    // Récupérer toutes les tâches d'un utilisateur
+        const data = await handleResponse(response);
+        // Return both todos and project info
+        return data;
+    },
+    
+    // getUserTasks
     async getByUser(userId) {
         const response = await fetch(`${API_URL}/users/getUserTasks/${userId}`, {
             method: "GET",
@@ -25,20 +24,19 @@ export const taskService = {
         return handleResponse(response);
     },
 
-    // Créer une tâche
+    // createTask
     async create(projectId, taskData) {
+        const bodyData = Object.assign({}, taskData, { project_id: projectId });
+        // console.log(bodyData);
         const response = await fetch(`${API_URL}/todos`, {
             method: "POST",
             headers: getAuthHeaders(),
-            body: JSON.stringify({
-                ...taskData,
-                project_id: projectId,
-            }),
+            body: JSON.stringify(bodyData),
         });
         return handleResponse(response);
     },
 
-    // Mettre à jour une tâche
+    // updateTask
     async update(taskId, taskData) {
         const response = await fetch(`${API_URL}/tasks/${taskId}`, {
             method: "PUT",
@@ -48,7 +46,7 @@ export const taskService = {
         return handleResponse(response);
     },
 
-    // Supprimer une tâche
+    // deleteTask
     async delete(taskId) {
         const response = await fetch(`${API_URL}/tasks/${taskId}`, {
             method: "DELETE",

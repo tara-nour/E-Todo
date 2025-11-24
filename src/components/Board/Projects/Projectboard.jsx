@@ -52,8 +52,14 @@ const Dashboard = () => {
         setNewProjectTitle('');
     };
 
-    const handleDeleteProject = (id) => {
-        setProjects(projects.filter(project => project.id !== id));
+    const handleDeleteProject = async (id) => {
+        // setProjects(projects.filter(project => project.id !== id));
+        try {
+            await projectService.delete(id);
+            await fetchProjects();
+        } catch (err) {
+            setError(err.message);
+        }
     };
 
     if (loading) {
