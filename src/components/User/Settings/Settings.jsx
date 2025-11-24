@@ -19,16 +19,16 @@ import { useNavigate } from "react-router-dom";
 import { logout } from "../../../utils/auth";
 import ModalNames from "./Modals/ModalNames"
 import ModalEmails from "./Modals/ModalEmail";
+import ModalPassword from "./Modals/ModelPassword";
 
 const Settings = () => {
     const navigate = useNavigate();   
-    const [newUsername, setNewUsername]                 = useState('');  
-    const [newMail, setNewMail]                         = useState('');
     const [emailNotifications, setEmailNotifications]   = useState(false);
     const [darkMode, setDarkMode]                       = useState(false);
     const [user, setUser]                               = useState(null);
     const [isModalNameOpen, setModalNameOpen]           = useState(false);
     const [isModalMailOpen, setModalMailOpen]           = useState(false);
+    const [isModalPasswordOpen, setModalPasswordOpen]           = useState(false);
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -221,7 +221,7 @@ const Settings = () => {
           <Item
             icon={<i className="fa-solid fa-key text-white text-lg" />}
             label="Changer le mot de passe"
-            onClick={() => console.log("changer mot de passe")}
+            onClick={() => setModalPasswordOpen(true)}
           />
           <Divider />
           <Item
@@ -250,6 +250,13 @@ const Settings = () => {
         onClose={() => setModalMailOpen(false)}
         user={user}
         setUser={setUser}
+    />
+
+    <ModalPassword
+      isOpen={isModalPasswordOpen}
+      onClose={() => setModalPasswordOpen(false)}
+      user={user}
+      setUser={setUser}
     />
 
     </div>
