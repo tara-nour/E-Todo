@@ -42,6 +42,7 @@ const Login = () => {
             if (data.success) {
                 setAuthData(data.token, data.userId);
                 navigate('/dashboard');
+                toast.success("login réussie!");
             } else {
                 alert('err: ' + data.message);
             }
