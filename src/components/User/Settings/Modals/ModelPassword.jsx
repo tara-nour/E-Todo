@@ -3,7 +3,7 @@ import { userService } from '../../../../services/user/userService';
 
 const ModalPassword = ({ isOpen, onClose, user, setUser }) => {
     const [password, setPassword] = useState(user?.email || '');
-
+    const [email, setEmail] = useState("");
     if (!isOpen) return null;
 
     const handleSubmit = async (e) => {
