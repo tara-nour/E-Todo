@@ -3,12 +3,12 @@ const router = express.Router();
 const { getPool } = require('../../server'); 
 const { authenticateToken } = require('../../middlewares/auth');
 
-async function addTodo(userId, title, description, dueTime, status) {
+async function addTodo(userId, title, description, dueTime, status, projectId) {
     try {
         const pool = getPool();
         const [result] = await pool.execute(
-            'INSERT INTO todo(title, description, due_time, status, user_id) VALUES(?, ?, ?, ?, ?)',
-            [title, description || '', dueTime || null, status || 'not started', userId]
+            'INSERT INTO todo(title, description, due_time, status, user_id, project_id) VALUES(?, ?, ?, ?, ?, ?)',
+            [title, description || '', dueTime || null, status || 'not started', userId, projectId || null]
         );
         return result;
     } catch (err) {
@@ -19,7 +19,8 @@ async function addTodo(userId, title, description, dueTime, status) {
 
 router.post('/', authenticateToken, async (req, res) => {
     try {
-        const { userId, title, description, dueTime, status } = req.body;
+        const { userId, title, description, dueTime, status, project_id } = req.body;
+        console.log('POST /todos - Body:', { userId, title, description, dueTime, status, project_id });
 
         // Validation
         if (!title || !dueTime) {
@@ -29,7 +30,7 @@ router.post('/', authenticateToken, async (req, res) => {
             });
         }
 
-        const result = await addTodo(req.user.id, title, description, dueTime, status);
+        const result = await addTodo(req.user.id, title, description, dueTime, status, project_id);
 
         res.json({
             success: true,

@@ -21,5 +21,6 @@ router.use('/users', require('./users/deleteUser'));
 router.use('/projects', require('./projects/getAllProjects'));
 router.use('/projects', require('./projects/postProject'));
 router.use('/projects', require('./projects/getProject'));
+router.use('/projects', require('./projects/deleteProject'));
 
 module.exports = router;

@@ -23,5 +23,14 @@ export const projectService = {
             headers: getAuthHeaders()
         });
         return handleResponse(response);
+    },
+
+    async update(id, data) {
+        const response = await fetch(`${API_URL}/projects/${id}`, {
+            method: 'PUT',
+            headers: getAuthHeaders(),
+            body: JSON.stringify(data)
+        });
+        return handleResponse(response);
     }
 }

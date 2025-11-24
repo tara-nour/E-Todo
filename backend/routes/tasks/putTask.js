@@ -17,7 +17,6 @@ async function editTodo(id, title, description, dueTime, status) {
     }
 }
 
-
 router.put('/:id', authenticateToken, async (req, res) => {
     const id = Number(req.params.id);
     const { title, description, dueTime, status } = req.body;
