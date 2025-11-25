@@ -53,15 +53,15 @@ const AuthInput = ({
                     value={value}
                     onChange={handlePhoneChange}
                     placeholder={placeholder || "+1 (000) 000-0000"}
-                    className="apple-auth-input w-full bg-transparent text-black px-4 py-4 pl-32 border-2 border-[#424245] rounded-[12px] focus:border-[#0077ED] outline-none transition-all duration-200 placeholder:text-[#86868b] text-[17px]"
+                    className="apple-auth-input w-full bg-transparent text-black dark:text-neutral-50 px-4 py-4 pl-32 border-2 border-[#424245] dark:border-neutral-600 rounded-[12px] focus:border-[#0077ED] dark:focus:border-blue-400 outline-none transition-all duration-200 placeholder:text-[#86868b] dark:placeholder:text-neutral-500 text-[17px]"
                     autoFocus={autoFocus}
                 />
                 <div className="absolute inset-y-0 left-0 flex items-center pl-4">
                     <select
-                        className="bg-transparent text-black border-none outline-none text-[17px] pr-2 cursor-pointer"
+                        className="bg-transparent text-black dark:text-neutral-50 border-none outline-none text-[17px] pr-2 cursor-pointer"
                         defaultValue={countryCode}
                     >
-                        <option value="US">US (+1)</option>
+                        <option value="US" className="bg-white dark:bg-neutral-800">US (+1)</option>
                         <option value="FR">FR (+33)</option>
                         <option value="UK">UK (+44)</option>
                     </select>

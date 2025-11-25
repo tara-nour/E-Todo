@@ -54,16 +54,16 @@ const Login = () => {
     };
 
     return (
-        <section id="login" className="min-h-screen flex items-center justify-center overflow-hidden py-12 px-4">
+        <section id="login" className="min-h-screen flex items-center justify-center overflow-hidden py-12 px-4 bg-white dark:bg-[#0D0D0F] transition-colors">
             <div className="w-full max-w-md px-4 sm:px-6">
 
                 <div className="flex justify-center mb-8">
                     <div className="flex gap-2">
-                        <img src="./trellux.png" alt = "logo_trellux" className="w-14"/>
+                        <img src="./trellux.png" alt = "logo_trellux" className="w-14 dark:brightness-90"/>
                     </div>
                 </div>
 
-                <h1 className="text-black text-[24px] sm:text-[32px] font-semibold text-center mb-6 sm:mb-8 tracking-tight">
+                <h1 className="text-black dark:text-white text-[24px] sm:text-[32px] font-semibold text-center mb-6 sm:mb-8 tracking-tight">
                     Sign in with Trellux Account
                 </h1>
 
@@ -93,7 +93,7 @@ const Login = () => {
                             <button
                                 type="button"
                                 onClick={handleBack}
-                                className="flex items-center gap-2 text-[#06c] hover:underline mb-4 text-[15px]"
+                                className="flex items-center gap-2 text-[#06c] hover:underline mb-4 text-[15px] dark:text-[#4DA3FF]"
                             >
                                 <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                                     <path fillRule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z" clipRule="evenodd" />
@@ -118,10 +118,10 @@ const Login = () => {
 
                 {/* Footer Links - Always visible */}
                 <div className="flex flex-col items-center gap-4 text-[14px]">
-                    <button type="button" className="text-[#06c] hover:underline">
+                    <button type="button" className="text-[#06c] hover:underline dark:text-[#4DA3FF]">
                         Forgot Trellux ID or password?
                     </button>
-                    <button type="button" className="text-[#06c] hover:underline">
+                    <button type="button" className="text-[#06c] hover:underline dark:text-[#4DA3FF]">
                         Don't have a Trellux account? Create yours now.
                     </button>
                 </div>
