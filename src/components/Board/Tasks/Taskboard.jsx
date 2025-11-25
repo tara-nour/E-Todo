@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import Card from "../../Card/TaskCard";
 import Add from "../../Card/Add";
 import { taskService } from "../../../services/tasks/taskService";
+import { boardService } from "../../../services/boards/boardService";
 
 const Taskboard = () => {
     const { projectId } = useParams();
@@ -11,14 +12,40 @@ const Taskboard = () => {
     const [error, setError] = useState(null);
     const [projectName, setProjectName] = useState("");
 
+    const addCard = async (cardData) => {
+        try {
+            const result = await boardService.create(projectId, {
+                title: cardData.title
+            });
+
+            const newCard = {
+                id: result.boardId,
+                title: cardData.title,
+                tasks: []
+            };
+            setCards([...cards, newCard]);
+        } catch (err) {
+            console.error("[!] Erreur création board:", err);
+        }
+    };
+
+    const handleDeleteCard = async (cardId) => {
+        try {
+            await boardService.delete(cardId);
+            setCards(cards.filter(card => card.id !== cardId));
+        } catch (err) {
+            console.error("[!] Erreur suppression board:", err);
+        }
+    };
+
     const handleAddTask = async (cardId, taskText) => {
         try {
-            
             const newTask = await taskService.create(projectId, {
                 title: taskText,
+                board_id: cardId,
                 dueTime: new Date().toISOString().slice(0, 19).replace('T', ' ')
             });
-            // console.log(newTask);
+
             setCards(prevCards =>
                 prevCards.map(card => {
                     if (card.id === cardId) {
@@ -31,7 +58,6 @@ const Taskboard = () => {
                         };
                     }
                     return card;
-                    
                 })
             );
         } catch (err) {
@@ -39,44 +65,86 @@ const Taskboard = () => {
         }
     };
 
-    const handleDeleteTask = async(cardId, taskText) => {
+    const handleToggleTask = async (cardId, taskId) => {
         try {
-            const task = await taskService.getByProject(projectId);
+            const card = cards.find(c => c.id === cardId);
+            const task = card?.tasks.find(t => t.id === taskId);
 
+            if (!task) return;
 
+            const newStatus = task.completed ? 'not started' : 'done';
+
+            await taskService.update(taskId, {
+                status: newStatus
+            });
+
+            setCards(prevCards =>
+                prevCards.map(card => {
+                    if (card.id === cardId) {
+                        return {
+                            ...card,
+                            tasks: card.tasks.map(t =>
+                                t.id === taskId
+                                    ? { ...t, completed: !t.completed }
+                                    : t
+                            )
+                        };
+                    }
+                    return card;
+                })
+            );
         } catch (err) {
-            console.error("[!] Erreur substraction tache: ", err);
+            console.error("[!] Erreur toggle tâche:", err);
+        }
+    };
+
+    const handleDeleteTask = async (cardId, taskId) => {
+        try {
+            await taskService.delete(taskId);
+
+            setCards(prevCards =>
+                prevCards.map(card => {
+                    if (card.id === cardId) {
+                        return {
+                            ...card,
+                            tasks: card.tasks.filter(t => t.id !== taskId)
+                        };
+                    }
+                    return card;
+                })
+            );
+        } catch (err) {
+            console.error("[!] Erreur suppression tâche:", err);
         }
     };
     
     useEffect(() => {
-        const fetchTasks = async () => {
+        const fetchBoards = async () => {
             try {
                 setLoading(true);
-                const result = await taskService.getByProject(projectId);
+                const result = await boardService.getByProject(projectId);
                 const fetchedProjectName = result.project?.title || `Projet #${projectId}`;
 
                 setProjectName(fetchedProjectName);
-                setCards([
-                    {
-                        id: 1,
-                        title: "Tâches du projet " + fetchedProjectName,
-                        tasks: result.todos.map(task => ({
-                            id: task.id,
-                            text: task.title,
-                            completed: task.status === 'completed'
-                        }))
-                    }
-                ]);
+
+                setCards(result.boards.map(board => ({
+                    id: board.id,
+                    title: board.title,
+                    tasks: board.todos.map(task => ({
+                        id: task.id,
+                        text: task.title,
+                        completed: task.status === 'done'
+                    }))
+                })));
             } catch (err) {
                 console.error(err);
-                setError("Impossible de charger les tâches du projet.");
+                setError("Impossible de charger les boards du projet.");
             } finally {
                 setLoading(false);
             }
         };
 
-        fetchTasks();
+        fetchBoards();
     }, [projectId]);
 
     if (loading) {
@@ -110,9 +178,12 @@ const Taskboard = () => {
                             title={card.title}
                             tasks={card.tasks}
                             onAddTask={handleAddTask}
+                            onToggleTask={handleToggleTask}
                             onDeleteTask={handleDeleteTask}
+                            onDelete={() => handleDeleteCard(card.id)}
                         />
                     ))}
+                    <Add title = "Ajouter une nouvelle carte" onAdd={addCard}/>
                 </div>
             </div>
         </section>

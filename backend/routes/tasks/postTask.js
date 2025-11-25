@@ -3,12 +3,12 @@ const router = express.Router();
 const { getPool } = require('../../server'); 
 const { authenticateToken } = require('../../middlewares/auth');
 
-async function addTodo(userId, title, description, dueTime, status, projectId) {
+async function addTodo(userId, title, description, dueTime, status, projectId, boardId) {
     try {
         const pool = getPool();
         const [result] = await pool.execute(
-            'INSERT INTO todo(title, description, due_time, status, user_id, project_id) VALUES(?, ?, ?, ?, ?, ?)',
-            [title, description || '', dueTime || null, status || 'not started', userId, projectId || null]
+            'INSERT INTO todo(title, description, due_time, status, user_id, project_id, board_id) VALUES(?, ?, ?, ?, ?, ?, ?)',
+            [title, description || '', dueTime || null, status || 'not started', userId, projectId || null, boardId || null]
         );
         return result;
     } catch (err) {
@@ -19,8 +19,8 @@ async function addTodo(userId, title, description, dueTime, status, projectId) {
 
 router.post('/', authenticateToken, async (req, res) => {
     try {
-        const { userId, title, description, dueTime, status, project_id } = req.body;
-        console.log('POST /todos - Body:', { userId, title, description, dueTime, status, project_id });
+        const { userId, title, description, dueTime, status, project_id, board_id } = req.body;
+        console.log('POST /todos - Body:', { userId, title, description, dueTime, status, project_id, board_id });
 
         // Validation
         if (!title || !dueTime) {
@@ -30,7 +30,7 @@ router.post('/', authenticateToken, async (req, res) => {
             });
         }
 
-        const result = await addTodo(req.user.id, title, description, dueTime, status, project_id);
+        const result = await addTodo(req.user.id, title, description, dueTime, status, project_id, board_id);
 
         res.json({
             success: true,
@@ -38,9 +38,9 @@ router.post('/', authenticateToken, async (req, res) => {
             message: 'Todo created successfully'
         });
     } catch (err) {
-        res.status(500).json({ 
+        res.status(500).json({
             success: false,
-            message: 'Failed to create todo: ' + err.message 
+            message: 'Failed to create todo: ' + err.message
         });
     }
 });

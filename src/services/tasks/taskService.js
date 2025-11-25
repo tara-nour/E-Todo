@@ -9,9 +9,7 @@ export const taskService = {
             method: "GET",
             headers: getAuthHeaders(),
         });
-
         const data = await handleResponse(response);
-        // Return both todos and project info
         return data;
     },
     
@@ -24,7 +22,6 @@ export const taskService = {
         return handleResponse(response);
     },
 
-    // createTask
     async create(projectId, taskData) {
         const bodyData = Object.assign({}, taskData, { project_id: projectId });
         // console.log(bodyData);
@@ -36,19 +33,18 @@ export const taskService = {
         return handleResponse(response);
     },
 
-    // updateTask
     async update(taskId, taskData) {
-        const response = await fetch(`${API_URL}/tasks/${taskId}`, {
+        
+        const response = await fetch(`${API_URL}/todos/${taskId}`, {
             method: "PUT",
             headers: getAuthHeaders(),
             body: JSON.stringify(taskData),
         });
         return handleResponse(response);
-    },
+    },  
 
-    // deleteTask
     async delete(taskId) {
-        const response = await fetch(`${API_URL}/tasks/${taskId}`, {
+        const response = await fetch(`${API_URL}/todos/${taskId}`, {
             method: "DELETE",
             headers: getAuthHeaders(),
         });

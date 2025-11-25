@@ -53,13 +53,18 @@ const Dashboard = () => {
     };
 
     const handleDeleteProject = async (id) => {
-        // setProjects(projects.filter(project => project.id !== id));
         try {
             await projectService.delete(id);
             await fetchProjects();
         } catch (err) {
             setError(err.message);
         }
+    };
+
+    const handleUpdateProject = (updatedProject) => {
+        setProjects(projects.map(project =>
+            project.id === updatedProject.id ? updatedProject : project
+        ));
     };
 
     if (loading) {
@@ -94,10 +99,12 @@ const Dashboard = () => {
                         projects.map(project => (
                             <ProjectCard
                                 key={project.id}
+                                project={project}
                                 title={project.title}
                                 image={project.image}
                                 linkTo={`/board/${project.id}`}
                                 onDelete={() => handleDeleteProject(project.id)}
+                                onUpdate={handleUpdateProject}
                             />
                         ))
                     )}
