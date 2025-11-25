@@ -52,18 +52,18 @@ router.put('/:id', authenticateToken, async (req, res) => {
 
         values.push(userId);
 
-        console.log('[DEBUG] Updates:', updates);
-        console.log('[DEBUG] Values:', values);
+        // console.log(updates);
+        // console.log(values);
 
         await pool.execute(
             `UPDATE user SET ${updates.join(', ')} WHERE id = ?`,
             values
         );
 
-        console.log(`[*] Utilisateur ${userId} mis à jour avec succès`);
+        console.log(`${userId} maj`);
         return res.json({
             success: true,
-            message: 'Utilisateur mis à jour avec succès'
+            message: '[*] Utilisateur mis à jour avec succès'
         });
     } catch (err) {
         console.error('[!] Erreur PUT /userupdate/:id:', err);

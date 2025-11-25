@@ -51,12 +51,15 @@ async function initDatabase() {
             CREATE TABLE IF NOT EXISTS todo (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 title VARCHAR(255) NOT NULL,
-                description TEXT,
+                description TEXT NOT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 due_time DATETIME NULL,
                 status ENUM('not started', 'todo', 'in progress', 'done') DEFAULT 'not started',
                 user_id INT NOT NULL,
-                FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+                project_id INT,
+                board_id INT DEFAULT NULL,
+                FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE,
+                FOREIGN KEY (project_id) REFERENCES project(id) ON DELETE CASCADE
             );
         `);
 
@@ -69,6 +72,18 @@ async function initDatabase() {
                 due_time DATETIME NULL,
                 user_id INT NOT NULL,
                 FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+            );
+        `);
+
+        await pool.execute(`
+            CREATE TABLE IF NOT EXISTS board (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                project_id INT NOT NULL,
+                title VARCHAR(255) NOT NULL,
+                position INT DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (project_id) REFERENCES project(id) ON DELETE CASCADE,
+                INDEX idx_project_id (project_id)
             );
         `);
 

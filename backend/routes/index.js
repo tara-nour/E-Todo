@@ -8,6 +8,7 @@ router.use('/auth', require('./auth/login'));
 // Todo routes
 router.use('/todos', require('./tasks/getTask'));
 router.use('/todos', require('./tasks/postTask'));
+router.use('/todos', require('./tasks/putTask'));
 router.use('/todos', require('./tasks/deleteTask'));
 router.use('/todos', require('./tasks/getTasksByProject'));
 
@@ -21,6 +22,13 @@ router.use('/users', require('./users/deleteUser'));
 router.use('/projects', require('./projects/getAllProjects'));
 router.use('/projects', require('./projects/postProject'));
 router.use('/projects', require('./projects/getProject'));
+router.use('/projects', require('./projects/putProject'));
 router.use('/projects', require('./projects/deleteProject'));
+
+// Board routes
+router.use('/boards', require('./boards/getBoardsByProject'));
+router.use('/boards', require('./boards/postBoard'));
+router.use('/boards', require('./boards/putBoard'));
+router.use('/boards', require('./boards/deleteBoard'));
 
 module.exports = router;
