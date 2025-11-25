@@ -54,7 +54,6 @@ const Dashboard = () => {
     };
 
     const handleDeleteProject = async (id) => {
-        // setProjects(projects.filter(project => project.id !== id));
         try {
             await projectService.delete(id);
             await fetchProjects();
@@ -63,6 +62,7 @@ const Dashboard = () => {
         }
     };
 
+<<<<<<< HEAD
     const handleDragStart = (e, projectId) => {
         setDraggedProjectId(projectId);
         e.dataTransfer.effectAllowed = "move";
@@ -93,6 +93,12 @@ const Dashboard = () => {
 
     setProjects(newProjects);
     setDraggedProjectId(null);
+=======
+    const handleUpdateProject = (updatedProject) => {
+        setProjects(projects.map(project =>
+            project.id === updatedProject.id ? updatedProject : project
+        ));
+>>>>>>> 1d5deead00405436824bc221ca0c3d8fac199488
     };
 
     if (loading) {
@@ -127,6 +133,7 @@ const Dashboard = () => {
                         projects.map(project => (
                             <div
                                 key={project.id}
+<<<<<<< HEAD
                                 onDragOver={handleDragOver}
                                 onDrop={(e) => handleDrop(e, project.id)}
                                 className="transition-all duration-200"
@@ -143,6 +150,15 @@ const Dashboard = () => {
                                     isDragging={draggedProjectId === project.id}
                                 />
                             </div>
+=======
+                                project={project}
+                                title={project.title}
+                                image={project.image}
+                                linkTo={`/board/${project.id}`}
+                                onDelete={() => handleDeleteProject(project.id)}
+                                onUpdate={handleUpdateProject}
+                            />
+>>>>>>> 1d5deead00405436824bc221ca0c3d8fac199488
                         ))
                     )}
                 </div>

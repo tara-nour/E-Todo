@@ -1,6 +1,7 @@
 import { API_URL, getAuthHeaders, handleResponse } from '../api'
 
 export const projectService = {
+    // get all projects
     async getAll() {
         const response = await fetch(`${API_URL}/projects`, {
             headers: getAuthHeaders()
