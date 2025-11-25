@@ -149,24 +149,24 @@ const Taskboard = () => {
 
     if (loading) {
         return (
-            <section className="min-h-screen flex items-center justify-center">
-                <p>Chargement des tâches…</p>
+            <section className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-neutral-900">
+                <p className="text-gray-700 dark:text-neutral-300">Chargement des tâches…</p>
             </section>
         );
     }
 
     if (error) {
         return (
-            <section className="min-h-screen flex items-center justify-center">
-                <p className="text-red-600">{error}</p>
+            <section className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-neutral-900">
+                <p className="text-red-600 dark:text-red-400">{error}</p>
             </section>
         );
     }
 
     return (
-        <section className="min-h-screen py-16 px-4 bg-gray-50">
+        <section className="min-h-screen py-16 px-4 bg-gray-50 dark:bg-neutral-900">
             <div className="max-w-7xl mx-auto">
-                <h1 className="text-3xl font-semibold mb-8">
+                <h1 className="text-3xl font-semibold mb-8 dark:text-neutral-50">
                     Projet '{projectName}' — Tâches
                 </h1>
 
