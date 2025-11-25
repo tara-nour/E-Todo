@@ -2,9 +2,23 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import ModalEditProject from "./Modals/ModalEditProject"
 
-const ProjectCard = ({ cardId, title, image, onDelete, linkTo, onAddTask, onToggleTask, onDeleteTask, project, onUpdate }) => {
-    const [isModalEditOpen, setModalEditOpen]   = useState(false);
-    let navigate                                = useNavigate();
+const ProjectCard = ({ 
+  cardId, 
+  title, 
+  image, 
+  onDelete, 
+  linkTo, 
+  onAddTask, 
+  onToggleTask, 
+  onDeleteTask, 
+  project, 
+  onUpdate,
+  onDragStart = () => {},
+  onDragEnd = () => {},
+  isDragging = false
+}) => {
+  const [isModalEditOpen, setModalEditOpen] = useState(false);
+  let navigate = useNavigate();
 
     const handleCardClick = (e) => {
         if (e.target.closest('button')) {
@@ -17,19 +31,24 @@ const ProjectCard = ({ cardId, title, image, onDelete, linkTo, onAddTask, onTogg
 
     return (
             <div
-                className="apple-card bg-white hover:shadow-md transition-shadow duration-200 w-full border border-gray-200 flex flex-col h-full overflow-hidden cursor-pointer"
+                draggable
+                onDragStart={(e) => onDragStart(e, cardId)}
+                onDragEnd={onDragEnd}
+                className={`apple-card bg-white dark:bg-neutral-800 hover:shadow-md dark:hover:shadow-neutral-900/50 transition-all duration-200 w-full border border-gray-200 dark:border-neutral-700 flex flex-col h-full overflow-hidden cursor-grab active:cursor-grabbing ${
+                  isDragging ? 'opacity-50 scale-95' : ''
+                }`}
                 onClick={handleCardClick}
             >
             <div className="w-full h-48 flex-shrink-0">
                 {image ? (
                     <img src={image} alt="image_logo" className="w-full h-full object-cover"/>
                 ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-blue-400 to-purple-500"></div>
+                    <div className="w-full h-full bg-gradient-to-br from-blue-400 to-purple-500 dark:from-blue-600 dark:to-purple-700"></div>
                 )}
             </div>
             <div className="p-6 mt-auto">
                 <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-base font-medium text-gray-900 flex-1">
+                    <h3 className="text-base font-medium text-gray-900 dark:text-neutral-50 flex-1">
                         {title}
                     </h3>
                     {/* {onDelete && ( */}
@@ -38,7 +57,7 @@ const ProjectCard = ({ cardId, title, image, onDelete, linkTo, onAddTask, onTogg
                                 e.stopPropagation();
                                 setModalEditOpen(true)
                             }}
-                            className="text-gray-400 hover:text-blue-500 transition-colors duration-200 rounded-apple-xs p-1 hover:bg-blue-50 flex-shrink-0"
+                            className="text-gray-400 dark:text-neutral-500 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-200 rounded-apple-xs p-1 hover:bg-blue-50 dark:hover:bg-blue-900/30 flex-shrink-0"
                             aria-label="Edit card"
                             >
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="h-5 w-5">
@@ -50,7 +69,7 @@ const ProjectCard = ({ cardId, title, image, onDelete, linkTo, onAddTask, onTogg
                                 e.stopPropagation();
                                 onDelete();
                             }}
-                            className="text-gray-400 hover:text-red-500 transition-colors duration-200 rounded-apple-xs p-1 hover:bg-red-50 flex-shrink-0"
+                            className="text-gray-400 dark:text-neutral-500 hover:text-red-500 dark:hover:text-red-400 transition-colors duration-200 rounded-apple-xs p-1 hover:bg-red-50 dark:hover:bg-red-900/30 flex-shrink-0"
                             aria-label="Delete card"
                             >
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="h-5 w-5">
@@ -66,8 +85,8 @@ const ProjectCard = ({ cardId, title, image, onDelete, linkTo, onAddTask, onTogg
                 project={project}
                 onUpdate={onUpdate}
             />
-
-        </div>
+            </div>
     );
 }
+
 export default ProjectCard;

@@ -21,19 +21,19 @@ const ModalEmails = ({ isOpen, onClose, user, setUser }) => {
     }
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20 dark:bg-black/60"
             onClick={onClose}
         >
             <div
-                className="bg-[#F2F2F7] rounded-[20px] w-[300px] overflow-hidden shadow-xl animate-[scale_0.2s_ease-out]"
+                className="bg-[#F2F2F7] dark:bg-[#1C1C1E] rounded-[20px] w-[300px] overflow-hidden shadow-xl animate-[scale_0.2s_ease-out]"
                 onClick={(e) => e.stopPropagation()}
             >
                 <form onSubmit={handleSubmit}>
                     <div className="p-5">
-                        <h3 className="text-[18px] font-bold text-center text-black mb-2 tracking-tight">
+                        <h3 className="text-[18px] font-bold text-center text-black dark:text-white mb-2 tracking-tight">
                             Modifier le mail
                         </h3>
-                        <p className="text-[14px] text-center text-black/50 mb-5 font-medium">
+                        <p className="text-[14px] text-center text-black/50 dark:text-white/50 mb-5 font-medium">
                             Mettez à jour vos informations
                         </p>
 
@@ -43,7 +43,7 @@ const ModalEmails = ({ isOpen, onClose, user, setUser }) => {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Nouvelle adresse mail"
-                                className="w-full px-4 py-3 bg-white/80 backdrop-blur-sm rounded-xl text-[15px] text-black placeholder:text-black/40 border-0 focus:outline-none focus:bg-white shadow-sm"
+                                className="w-full px-4 py-3 bg-white/80 dark:bg-white/10 backdrop-blur-sm rounded-xl text-[15px] text-black dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 border-0 focus:outline-none focus:bg-white dark:focus:bg-white/5 shadow-sm"
                             />
                         </div>
                     </div>
@@ -52,7 +52,7 @@ const ModalEmails = ({ isOpen, onClose, user, setUser }) => {
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-3 bg-white/60 hover:bg-white/80 active:scale-95 rounded-xl text-[16px] font-semibold text-black/70 transition-all shadow-sm"
+                            className="flex-1 py-3 bg-white/60 dark:bg-white/10 hover:bg-white/80 dark:hover:bg-white/20 active:scale-95 rounded-xl text-[16px] font-semibold text-black/70 dark:text-white/70 transition-all shadow-sm"
                         >
                             Annuler
                         </button>
