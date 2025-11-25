@@ -23,19 +23,19 @@ const ModalEditProject = ({ isOpen, onClose, project, onUpdate }) => {
     }
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20 dark:bg-black/60"
             onClick={onClose}
         >
             <div
-                className="bg-[#F2F2F7] rounded-[20px] w-[300px] overflow-hidden shadow-xl animate-[scale_0.2s_ease-out]"
+                className="bg-[#F2F2F7] dark:bg-neutral-800 rounded-[20px] w-[300px] overflow-hidden shadow-xl animate-[scale_0.2s_ease-out]"
                 onClick={(e) => e.stopPropagation()}
             >
                 <form onSubmit={handleSubmit}>
                     <div className="p-5">
-                        <h3 className="text-[18px] font-bold text-center text-black mb-2 tracking-tight">
+                        <h3 className="text-[18px] font-bold text-center text-black dark:text-neutral-50 mb-2 tracking-tight">
                             Modifier le projet
                         </h3>
-                        <p className="text-[14px] text-center text-black/50 mb-5 font-medium">
+                        <p className="text-[14px] text-center text-black/50 dark:text-neutral-400 mb-5 font-medium">
                             Mettez à jour les informations du projet
                         </p>
 
@@ -45,14 +45,14 @@ const ModalEditProject = ({ isOpen, onClose, project, onUpdate }) => {
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
                                 placeholder="Nom du projet"
-                                className="w-full px-4 py-3 bg-white/80 backdrop-blur-sm rounded-xl text-[15px] text-black placeholder:text-black/40 border-0 focus:outline-none focus:bg-white shadow-sm"
+                                className="w-full px-4 py-3 bg-white/80 dark:bg-neutral-700 backdrop-blur-sm rounded-xl text-[15px] text-black dark:text-neutral-50 placeholder:text-black/40 dark:placeholder:text-neutral-500 border-0 focus:outline-none focus:bg-white dark:focus:bg-neutral-600 shadow-sm"
                             />
                             <input
                                 type="text"
                                 value={image}
                                 onChange={(e) => setImage(e.target.value)}
                                 placeholder="URL de l'image"
-                                className="w-full px-4 py-3 bg-white/80 backdrop-blur-sm rounded-xl text-[15px] text-black placeholder:text-black/40 border-0 focus:outline-none focus:bg-white shadow-sm"
+                                className="w-full px-4 py-3 bg-white/80 dark:bg-neutral-700 backdrop-blur-sm rounded-xl text-[15px] text-black dark:text-neutral-50 placeholder:text-black/40 dark:placeholder:text-neutral-500 border-0 focus:outline-none focus:bg-white dark:focus:bg-neutral-600 shadow-sm"
                             />
                         </div>
                     </div>
@@ -61,13 +61,13 @@ const ModalEditProject = ({ isOpen, onClose, project, onUpdate }) => {
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-3 bg-white/60 hover:bg-white/80 active:scale-95 rounded-xl text-[16px] font-semibold text-black/70 transition-all shadow-sm"
+                            className="flex-1 py-3 bg-white/60 dark:bg-neutral-700 hover:bg-white/80 dark:hover:bg-neutral-600 active:scale-95 rounded-xl text-[16px] font-semibold text-black/70 dark:text-neutral-200 transition-all shadow-sm"
                         >
                             Annuler
                         </button>
                         <button
                             type="submit"
-                            className="flex-1 py-3 bg-[#007AFF] hover:bg-[#0051D5] active:scale-95 rounded-xl text-[16px] font-semibold text-white transition-all shadow-md"
+                            className="flex-1 py-3 bg-[#007AFF] dark:bg-blue-500 hover:bg-[#0051D5] dark:hover:bg-blue-600 active:scale-95 rounded-xl text-[16px] font-semibold text-white transition-all shadow-md"
                         >
                             Valider
                         </button>
