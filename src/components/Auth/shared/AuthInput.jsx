@@ -62,15 +62,15 @@ const AuthInput = ({
                         defaultValue={countryCode}
                     >
                         <option value="US" className="bg-white dark:bg-neutral-800">US (+1)</option>
-                        <option value="FR">FR (+33)</option>
-                        <option value="UK">UK (+44)</option>
+                        <option value="FR" className="bg-white dark:bg-neutral-800">FR (+33)</option>
+                        <option value="UK" className="bg-white dark:bg-neutral-800">UK (+44)</option>
                     </select>
                 </div>
                 {showArrow && value && (
                     <button
                         type="submit"
                         onClick={onSubmit}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-[#424245] hover:bg-[#515154] transition-colors"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-[#424245] dark:bg-neutral-700 hover:bg-[#515154] dark:hover:bg-neutral-600 transition-colors"
                     >
                         <svg className="w-5 h-5 text-white" viewBox="0 0 20 20" fill="currentColor">
                             <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -92,17 +92,17 @@ const AuthInput = ({
                 <select
                     value={value}
                     onChange={onChange}
-                    className="w-full bg-transparent text-black px-4 py-4 pr-10 border-2 border-[#424245] rounded-[12px] focus:border-[#0077ED] outline-none transition-all duration-200 text-[17px] appearance-none cursor-pointer"
+                    className="w-full bg-transparent text-black dark:text-neutral-50 px-4 py-4 pr-10 border-2 border-[#424245] dark:border-neutral-600 rounded-[12px] focus:border-[#0077ED] dark:focus:border-blue-400 outline-none transition-all duration-200 text-[17px] appearance-none cursor-pointer"
                     style={{ color: value ? '#000' : '#86868b' }}
                     autoFocus={autoFocus}
                 >
-                    <option value="" disabled>Select your region</option>
+                    <option value="" disabled className="bg-white dark:bg-neutral-800">Select your region</option>
                     {regions.map((region) => (
-                        <option key={region} value={region}>{region}</option>
+                        <option key={region} value={region} className="bg-white dark:bg-neutral-800">{region}</option>
                     ))}
                 </select>
                 <svg
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b] pointer-events-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b] dark:text-neutral-500 pointer-events-none"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -173,16 +173,16 @@ const AuthInput = ({
                     <select
                         value={selectedMonth}
                         onChange={(e) => handleSelectChange('month', e.target.value)}
-                        className="w-full bg-transparent text-black px-4 py-4 pr-10 border-2 border-[#424245] rounded-[12px] focus:border-[#0077ED] outline-none transition-all duration-200 text-[17px] appearance-none cursor-pointer"
+                        className="w-full bg-transparent text-black dark:text-neutral-50 px-4 py-4 pr-10 border-2 border-[#424245] dark:border-neutral-600 rounded-[12px] focus:border-[#0077ED] dark:focus:border-blue-400 outline-none transition-all duration-200 text-[17px] appearance-none cursor-pointer"
                         style={{ color: selectedMonth ? '#000' : '#86868b' }}
                     >
-                        <option value="" disabled>Month</option>
+                        <option value="" disabled className="bg-white dark:bg-neutral-800">Month</option>
                         {months.map((month) => (
-                            <option key={month} value={month}>{month}</option>
+                            <option key={month} value={month} className="bg-white dark:bg-neutral-800">{month}</option>
                         ))}
                     </select>
                     <svg
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b] pointer-events-none"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b] dark:text-neutral-500 pointer-events-none"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -196,16 +196,16 @@ const AuthInput = ({
                     <select
                         value={selectedDay}
                         onChange={(e) => handleSelectChange('day', e.target.value)}
-                        className="w-full bg-transparent text-black px-4 py-4 pr-10 border-2 border-[#424245] rounded-[12px] focus:border-[#0077ED] outline-none transition-all duration-200 text-[17px] appearance-none cursor-pointer"
+                        className="w-full bg-transparent text-black dark:text-neutral-50 px-4 py-4 pr-10 border-2 border-[#424245] dark:border-neutral-600 rounded-[12px] focus:border-[#0077ED] dark:focus:border-blue-400 outline-none transition-all duration-200 text-[17px] appearance-none cursor-pointer"
                         style={{ color: selectedDay ? '#000' : '#86868b' }}
                     >
-                        <option value="" disabled>Day</option>
+                        <option value="" disabled className="bg-white dark:bg-neutral-800">Day</option>
                         {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
-                            <option key={day} value={day}>{day}</option>
+                            <option key={day} value={day} className="bg-white dark:bg-neutral-800">{day}</option>
                         ))}
                     </select>
                     <svg
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b] pointer-events-none"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b] dark:text-neutral-500 pointer-events-none"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -219,16 +219,16 @@ const AuthInput = ({
                     <select
                         value={selectedYear}
                         onChange={(e) => handleSelectChange('year', e.target.value)}
-                        className="w-full bg-transparent text-black px-4 py-4 pr-10 border-2 border-[#424245] rounded-[12px] focus:border-[#0077ED] outline-none transition-all duration-200 text-[17px] appearance-none cursor-pointer"
+                        className="w-full bg-transparent text-black dark:text-neutral-50 px-4 py-4 pr-10 border-2 border-[#424245] dark:border-neutral-600 rounded-[12px] focus:border-[#0077ED] dark:focus:border-blue-400 outline-none transition-all duration-200 text-[17px] appearance-none cursor-pointer"
                         style={{ color: selectedYear ? '#000' : '#86868b' }}
                     >
-                        <option value="" disabled>Year</option>
+                        <option value="" disabled className="bg-white dark:bg-neutral-800">Year</option>
                         {Array.from({ length: 100 }, (_, i) => new Date().getFullYear() - i).map((year) => (
                             <option key={year} value={year}>{year}</option>
                         ))}
                     </select>
                     <svg
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b] pointer-events-none"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b] dark:text-neutral-500 pointer-events-none"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -249,12 +249,12 @@ const AuthInput = ({
                 value={value}
                 onChange={onChange}
                 placeholder={placeholder}
-                className="apple-auth-input w-full bg-transparent text-black px-4 py-4 border-2 border-[#424245] rounded-[12px] focus:border-[#0077ED] outline-none transition-all duration-200 placeholder:text-[#86868b] text-[17px]"
+                className="apple-auth-input w-full bg-transparent text-black dark:text-neutral-50 px-4 py-4 border-2 border-[#424245] dark:border-neutral-600 rounded-[12px] focus:border-[#0077ED] dark:focus:border-blue-400 outline-none transition-all duration-200 placeholder:text-[#86868b] dark:placeholder:text-neutral-500 text-[17px]"
                 autoFocus={autoFocus}
             />
             {shouldShowTick && (
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center">
-                    <svg className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-6 h-6 text-green-500 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
@@ -263,7 +263,7 @@ const AuthInput = ({
                 <button
                     type="submit"
                     onClick={onSubmit}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-[#424245] hover:bg-[#515154] transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-[#424245] dark:bg-neutral-700 hover:bg-[#515154] dark:hover:bg-neutral-600 transition-colors"
                 >
                     <svg className="w-5 h-5 text-white" viewBox="0 0 20 20" fill="currentColor">
                         <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
