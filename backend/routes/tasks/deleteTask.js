@@ -6,16 +6,26 @@ const { authenticateToken } = require('../../middlewares/auth');
 router.delete('/:id', authenticateToken, async (req, res) => {
     try {
         const pool = getPool();
+        
         const [result] = await pool.execute(
-            'DELETE FROM todo WHERE id = ?', [req.params.id, req.user.id]);
+            'DELETE FROM todo WHERE id = ? AND user_id = ?',
+            [req.params.id, req.user.id]
+        );
 
         if (result.affectedRows === 0) {
-            return res.status(404).json({ error: 'Todo not found' });
+            return res.status(404).json({
+                success: false,
+                message: 'Todo not found or unauthorized'
+            });
         }
 
         res.json({ success: true, message: 'Todo deleted successfully' });
     } catch (err) {
-        res.status(500).json({ error: 'Failed to delete todo' });
+        console.error('[!] Erreur DELETE /todos/:id', err);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to delete todo: ' + err.message
+        });
     }
 });
 
