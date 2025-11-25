@@ -62,11 +62,39 @@ const Dashboard = () => {
             setError(err.message);
         }
     };
-    
+
     const handleDragStart = (e, projectId) => {
         setDraggedProjectId(projectId);
         e.dataTransfer.effectAllowed = "move";
     };
+
+    const handleDragEnd = () => {
+        setDraggedProjectId(null)
+    };
+
+    const handleDragOver = (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+    };
+
+    const handleDrop = (e, targetProjectId) => {
+        e.preventDefault();
+
+    const draggedIndex = projects.findIndex(p => p.id   === draggedProjectId);
+    const targetIndex = projects.findIndex(p => p.id    === targetProjectId);
+
+    if (draggedProjectId === targetProjectId) return;
+        
+    const newProjects = [...projects];
+    const draggedProject = newProjects[draggedIndex];
+
+    newProjects.splice(draggedIndex, 1);
+    newProjects.splice(targetIndex, 0, draggedProject);
+
+    setProjects(newProjects);
+    setDraggedProjectId(null);
+    };
+
     if (loading) {
         return (
             <section className="min-h-screen py-16 px-4 bg-gradient-to-b from-gray-50 to-white dark:from-neutral-900 dark:to-neutral-800 flex items-center justify-center">
@@ -97,13 +125,24 @@ const Dashboard = () => {
                         <p className="text-gray-500 dark:text-neutral-400 col-span-full text-center py-8">No projects yet. Create your first one!</p>
                     ) : (
                         projects.map(project => (
-                            <ProjectCard
+                            <div
                                 key={project.id}
-                                title={project.title}
-                                image={project.image}
-                                linkTo={`/board/${project.id}`}
-                                onDelete={() => handleDeleteProject(project.id)}
-                            />
+                                onDragOver={handleDragOver}
+                                onDrop={(e) => handleDrop(e, project.id)}
+                                className="transition-all duration-200"
+                            >
+                                <ProjectCard
+                                    cardId={project.id}
+                                    title={project.title}
+                                    image={project.image}
+                                    project={project}
+                                    linkTo={`/board/${project.id}`}
+                                    onDelete={() => handleDeleteProject(project.id)}
+                                    onDragStart={handleDragStart}
+                                    onDragEnd={handleDragEnd}
+                                    isDragging={draggedProjectId === project.id}
+                                />
+                            </div>
                         ))
                     )}
                 </div>
