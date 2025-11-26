@@ -45,3 +45,7 @@ CREATE TABLE IF NOT EXISTS todo (
     FOREIGN KEY (board_id) REFERENCES board(id) ON DELETE CASCADE,
     INDEX idx_board_id (board_id)
 );
+
+ALTER TABLE todo ADD COLUMN board_id INT DEFAULT NULL;
+ALTER TABLE todo ADD FOREIGN KEY (board_id) REFERENCES board(id) ON DELETE CASCADE;
+ALTER TABLE todo ADD INDEX idx_board_id (board_id);
