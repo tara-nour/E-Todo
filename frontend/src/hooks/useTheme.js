@@ -1,23 +1,8 @@
-import { useEffect, useState } from 'react';
+// This hook is now a wrapper around the ThemeContext
+// Kept for backward compatibility with existing components
+import { useTheme as useThemeContext } from '../context/ThemeContext';
 
 export const useTheme = () => {
-  const [darkMode, setDarkMode] = useState(() => {
-
-    const saved = localStorage.getItem('darkMode');
-    return saved ? JSON.parse(saved) : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
-
-  useEffect(() => {
-    const root = window.document.documentElement;
-    
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-
-    localStorage.setItem('darkMode', JSON.stringify(darkMode));
-  }, [darkMode]);
-
+  const { darkMode, setDarkMode } = useThemeContext();
   return [darkMode, setDarkMode];
 };

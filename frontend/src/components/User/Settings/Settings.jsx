@@ -204,9 +204,9 @@ const Settings = () => {
         {/* Apparence */}
         <Section title="Apparence" delay="0.3s">
           <Item
-            icon={<i className="fa-regular fa-sun text-white text-lg" />}
-            label="Mode clair"
-            description="Thème par défaut (lumineux)"
+            icon={<i className={`${darkMode ? 'fa-solid fa-moon' : 'fa-regular fa-sun'} text-white text-lg`} />}
+            label="Mode sombre"
+            description={darkMode ? "Thème sombre activé" : "Thème clair activé"}
             action={
               <Toggle
                 checked={darkMode}
