@@ -29,7 +29,7 @@ function AnimatedRoutes() {
 function App() {
     return (
     <Router>
-        <div className="App">
+        <div className="App bg-white dark:bg-[#1d1d1f] min-h-screen">
             <Navbar />
             <AnimatedRoutes />
         </div>

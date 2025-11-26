@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
+import { useTheme } from "../../hooks/useTheme";
 
 const PageTransition = ({ children }) => {
+  const [darkMode] = useTheme();
+
   const pageVariants = {
     initial: {
       x: "100%",
@@ -26,6 +29,8 @@ const PageTransition = ({ children }) => {
       animate="animate"
       exit="exit"
       transition={pageTransition}
+      className="bg-white dark:bg-[#1d1d1f]"
+      style={{ minHeight: "100vh", width: "100%" }}
     >
       {children}
     </motion.div>

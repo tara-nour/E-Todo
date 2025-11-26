@@ -2,12 +2,14 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ListElement from "./ListElement";
 import { fetchUserData, isLoggedIn, onAuthChange } from "../../utils/auth";
+import { useTheme } from "../../hooks/useTheme";
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const [loggedIn, setLoggedIn] = useState(isLoggedIn());
     const [initials, setInitials] = useState("JL");
+    const [darkMode] = useTheme();
 
     useEffect(() => {
         const loadUserData = async () => {
@@ -52,15 +54,21 @@ const Navbar = () => {
     return (
     <nav
       className={`navbar fixed top-0 left-0 w-full z-[100] transition-all duration-300 ${
-        scrolled
-          ? 'bg-[rgba(251,251,253,0.72)] backdrop-blur-[20px] shadow-[0_1px_0_0_rgba(0,0,0,0.1)]'
-          : 'bg-[rgba(251,251,253,0.8)] backdrop-blur-[20px] shadow-[0_1px_0_0_rgba(0,0,0,0.04)]'
+        darkMode
+          ? scrolled
+            ? 'bg-[rgba(30,30,30,0.72)] backdrop-blur-[20px] shadow-[0_1px_0_0_rgba(255,255,255,0.1)]'
+            : 'bg-[rgba(30,30,30,0.8)] backdrop-blur-[20px] shadow-[0_1px_0_0_rgba(255,255,255,0.04)]'
+          : scrolled
+            ? 'bg-[rgba(251,251,253,0.72)] backdrop-blur-[20px] shadow-[0_1px_0_0_rgba(0,0,0,0.1)]'
+            : 'bg-[rgba(251,251,253,0.8)] backdrop-blur-[20px] shadow-[0_1px_0_0_rgba(0,0,0,0.04)]'
       }`}
     >
       <div className="navbar-inner max-w-[980px] mx-auto px-6 md:px-8 flex justify-between items-center h-11">
         <Link
           to="/"
-          className="logo text-[21px] font-semibold text-[#1d1d1f] no-underline transition-all duration-200 hover:opacity-70"
+          className={`logo text-[21px] font-semibold no-underline transition-all duration-200 hover:opacity-70 ${
+            darkMode ? 'text-[#f5f5f7]' : 'text-[#1d1d1f]'
+          }`}
         >
           Trellux
         </Link>
@@ -88,9 +96,15 @@ const Navbar = () => {
           className="hamburger md:hidden flex flex-col gap-[4px] cursor-pointer"
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          <span className={`w-[18px] h-[1px] bg-[#1d1d1f] transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-[5px]' : ''}`}></span>
-          <span className={`w-[18px] h-[1px] bg-[#1d1d1f] transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`}></span>
-          <span className={`w-[18px] h-[1px] bg-[#1d1d1f] transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-[5px]' : ''}`}></span>
+          <span className={`w-[18px] h-[1px] transition-all duration-300 ${
+            darkMode ? 'bg-[#f5f5f7]' : 'bg-[#1d1d1f]'
+          } ${menuOpen ? 'rotate-45 translate-y-[5px]' : ''}`}></span>
+          <span className={`w-[18px] h-[1px] transition-all duration-300 ${
+            darkMode ? 'bg-[#f5f5f7]' : 'bg-[#1d1d1f]'
+          } ${menuOpen ? 'opacity-0' : ''}`}></span>
+          <span className={`w-[18px] h-[1px] transition-all duration-300 ${
+            darkMode ? 'bg-[#f5f5f7]' : 'bg-[#1d1d1f]'
+          } ${menuOpen ? '-rotate-45 -translate-y-[5px]' : ''}`}></span>
         </div>
       </div>
     </nav>
