@@ -101,12 +101,8 @@ const ModalEditProject = ({ isOpen, onClose, project, onUpdate }) => {
                         </button>
                         <button
                             type="submit"
-<<<<<<< HEAD
-                            className="flex-1 py-3 bg-[#007AFF] dark:bg-blue-500 hover:bg-[#0051D5] dark:hover:bg-blue-600 active:scale-95 rounded-xl text-[16px] font-semibold text-white transition-all shadow-md"
-=======
                             disabled={isSubmitting || !title.trim()}
                             className="flex-1 py-3 bg-[#007AFF] hover:bg-[#0051D5] active:scale-95 rounded-xl text-[16px] font-semibold text-white transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
->>>>>>> 1d5deead00405436824bc221ca0c3d8fac199488
                         >
                             {isSubmitting ? 'En cours...' : 'Valider'}
                         </button>

@@ -62,7 +62,6 @@ const Dashboard = () => {
         }
     };
 
-<<<<<<< HEAD
     const handleDragStart = (e, projectId) => {
         setDraggedProjectId(projectId);
         e.dataTransfer.effectAllowed = "move";
@@ -80,25 +79,25 @@ const Dashboard = () => {
     const handleDrop = (e, targetProjectId) => {
         e.preventDefault();
 
-    const draggedIndex = projects.findIndex(p => p.id   === draggedProjectId);
-    const targetIndex = projects.findIndex(p => p.id    === targetProjectId);
+        const draggedIndex = projects.findIndex(p => p.id === draggedProjectId);
+        const targetIndex = projects.findIndex(p => p.id === targetProjectId);
 
-    if (draggedProjectId === targetProjectId) return;
+        if (draggedProjectId === targetProjectId || draggedIndex === -1 || targetIndex === -1) return;
         
-    const newProjects = [...projects];
-    const draggedProject = newProjects[draggedIndex];
+        const newProjects = [...projects];
+        const draggedProject = newProjects[draggedIndex];
 
-    newProjects.splice(draggedIndex, 1);
-    newProjects.splice(targetIndex, 0, draggedProject);
+        newProjects.splice(draggedIndex, 1);
+        newProjects.splice(targetIndex, 0, draggedProject);
 
-    setProjects(newProjects);
-    setDraggedProjectId(null);
-=======
+        setProjects(newProjects);
+        setDraggedProjectId(null);
+    };
+
     const handleUpdateProject = (updatedProject) => {
         setProjects(projects.map(project =>
             project.id === updatedProject.id ? updatedProject : project
         ));
->>>>>>> 1d5deead00405436824bc221ca0c3d8fac199488
     };
 
     if (loading) {
@@ -118,8 +117,8 @@ const Dashboard = () => {
     }
 
     return (
-        <section id = "dashboard" className = "min-h-screen py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 bg-gradient-to-b from-gray-50 to-white dark:from-neutral-900 dark:to-neutral-800">
-            <div className = "max-w-7xl mx-auto">
+        <section id="dashboard" className="min-h-screen py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 bg-gradient-to-b from-gray-50 to-white dark:from-neutral-900 dark:to-neutral-800">
+            <div className="max-w-7xl mx-auto">
                 <div className="flex items-center justify-between mb-6 md:mb-8">
                     <h1 className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-neutral-50 tracking-tight">Your projects</h1>
                     <div className="scale-75 origin-right transition-transform hover:scale-[0.78] duration-200">
@@ -133,7 +132,6 @@ const Dashboard = () => {
                         projects.map(project => (
                             <div
                                 key={project.id}
-<<<<<<< HEAD
                                 onDragOver={handleDragOver}
                                 onDrop={(e) => handleDrop(e, project.id)}
                                 className="transition-all duration-200"
@@ -145,20 +143,12 @@ const Dashboard = () => {
                                     project={project}
                                     linkTo={`/board/${project.id}`}
                                     onDelete={() => handleDeleteProject(project.id)}
+                                    onUpdate={handleUpdateProject}
                                     onDragStart={handleDragStart}
                                     onDragEnd={handleDragEnd}
                                     isDragging={draggedProjectId === project.id}
                                 />
                             </div>
-=======
-                                project={project}
-                                title={project.title}
-                                image={project.image}
-                                linkTo={`/board/${project.id}`}
-                                onDelete={() => handleDeleteProject(project.id)}
-                                onUpdate={handleUpdateProject}
-                            />
->>>>>>> 1d5deead00405436824bc221ca0c3d8fac199488
                         ))
                     )}
                 </div>
