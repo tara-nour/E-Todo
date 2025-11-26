@@ -99,7 +99,7 @@ const Dashboard = () => {
             project.id === updatedProject.id ? updatedProject : project
         ));
     };
-
+    
     if (loading) {
         return (
             <section className="min-h-screen py-16 px-4 bg-gradient-to-b from-gray-50 to-white dark:from-neutral-900 dark:to-neutral-800 flex items-center justify-center">
