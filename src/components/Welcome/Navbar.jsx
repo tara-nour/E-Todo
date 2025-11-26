@@ -78,7 +78,6 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <ListElement to="/board">Demo</ListElement>
               <ListElement to="/login">Login</ListElement>
               <ListElement to="/register">Register</ListElement>
             </>
