@@ -48,9 +48,9 @@ const Register = () => {
 
 
     return (
-        <section id="register" className="min-h-screen flex items-start justify-center overflow-hidden pt-16 sm:pt-20 md:pt-28 px-4">
+        <section id="register" className="min-h-screen flex items-start justify-center overflow-hidden pt-16 sm:pt-20 md:pt-28 px-4 bg-white dark:bg-neutral-900">
             <div className="w-full max-w-md px-4 sm:px-6">
-                <h1 className="text-black text-[24px] sm:text-[32px] font-semibold text-center mb-6 sm:mb-8 tracking-tight">
+                <h1 className="text-black dark:text-neutral-50 text-[24px] sm:text-[32px] font-semibold text-center mb-6 sm:mb-8 tracking-tight">
                 Sign up to a new Trellux Account
                 </h1>
 
@@ -122,6 +122,7 @@ const Register = () => {
                 <ToastContainer
                     position="top-right"
                     pauseOnHover
+                    theme="dark"
                  />
             </div>
         </section>
