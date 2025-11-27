@@ -2,21 +2,21 @@ import { useState } from "react";
 import { userService } from '../../../../services/user/userService';
 
 const ModalPassword = ({ isOpen, onClose, user, setUser }) => {
-    const [email, setEmail] = useState(user?.email || '');
+    const [password, setPassword] = useState(user?.password || '');
 
     if (!isOpen) return null;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await userService.updateEmail(user.id, email);
+            await userService.updatepassword(user.id, password);
             setUser({
                 ...user,
-                email
+                password
             });
             onClose();
         } catch (err) {
-            console.log('[!] Erreur dans la mise à jour de l\'email.', err);
+            console.log('[!] Erreur dans la mise à jour de l\'password.', err);
         }
     }
     return (
@@ -40,8 +40,8 @@ const ModalPassword = ({ isOpen, onClose, user, setUser }) => {
                         <div className="space-y-3">
                             <input
                                 type="text"
-                                value={email}
-                                // onChange={(e) => setEmail(e.target.value)}
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Nouveau mot de passe"
                                 className="w-full px-4 py-3 bg-white/80 dark:bg-white/10 backdrop-blur-sm rounded-xl text-[15px] text-black dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 border-0 focus:outline-none focus:bg-white dark:focus:bg-white/5 shadow-sm"
                             />

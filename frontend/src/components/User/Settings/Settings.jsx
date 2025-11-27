@@ -19,7 +19,7 @@ import { useNavigate } from "react-router-dom";
 import { logout } from "../../../utils/auth";
 import ModalNames from "./Modals/ModalNames"
 import ModalEmails from "./Modals/ModalEmail";
-import ModalPassword from "./Modals/ModelPassword";
+import ModalPassword from "./Modals/ModalPassword";
 import {useTheme} from "../../../hooks/useTheme";
 
 const Settings = () => {
@@ -64,7 +64,7 @@ const Settings = () => {
         };
 
     fetchUserData();
-  }, [])
+  }, [navigate])
 
   const handleLogout = async (e) => {
     e.preventDefault();
