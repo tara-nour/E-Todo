@@ -38,11 +38,12 @@ const Taskboard = () => {
         }
     };
 
-    const handleAddTask = async (cardId, taskText) => {
+    const handleAddTask = async (cardId, taskText, priority = 'normal') => {
         try {
             const newTask = await taskService.create(projectId, {
                 title: taskText,
                 board_id: cardId,
+                priority: priority,
                 dueTime: new Date().toISOString().slice(0, 19).replace('T', ' ')
             });
 
@@ -53,7 +54,7 @@ const Taskboard = () => {
                             ...card,
                             tasks: [
                                 ...card.tasks,
-                                { id: newTask.todoId, text: taskText, completed: false }
+                                { id: newTask.todoId, text: taskText, completed: false, priority: priority }
                             ]
                         };
                     }
@@ -117,6 +118,32 @@ const Taskboard = () => {
             console.error("[!] Erreur suppression tâche:", err);
         }
     };
+
+    const handleUpdateTaskPriority = async (cardId, taskId, newPriority) => {
+        setCards(prevCards =>
+            prevCards.map(card => {
+                if (card.id === cardId) {
+                    return {
+                        ...card,
+                        tasks: card.tasks.map(t =>
+                            t.id === taskId
+                                ? { ...t, priority: newPriority }
+                                : t
+                        )
+                    };
+                }
+                return card;
+            })
+        );
+        try {
+            const result = await taskService.update(taskId, {
+                priority: newPriority
+            });
+            console.log('[*] Priority update result:', result);
+        } catch (err) {
+            console.error("[!] Erreur mise à jour priorité:", err);
+        }
+    };
     
     useEffect(() => {
         const fetchBoards = async () => {
@@ -133,7 +160,8 @@ const Taskboard = () => {
                     tasks: board.todos.map(task => ({
                         id: task.id,
                         text: task.title,
-                        completed: task.status === 'done'
+                        completed: task.status === 'done',
+                        priority: task.priority || 'normal'
                     }))
                 })));
             } catch (err) {
@@ -180,6 +208,7 @@ const Taskboard = () => {
                             onAddTask={handleAddTask}
                             onToggleTask={handleToggleTask}
                             onDeleteTask={handleDeleteTask}
+                            onUpdateTaskPriority={handleUpdateTaskPriority}
                             onDelete={() => handleDeleteCard(card.id)}
                         />
                     ))}

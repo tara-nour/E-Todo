@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS todo (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     due_time DATETIME NULL,
     status ENUM('not started', 'todo', 'in progress', 'done') DEFAULT 'not started',
+    priority ENUM('low', 'normal', 'high', 'urgent') DEFAULT 'normal',
     user_id INT NOT NULL,
     project_id INT,
     board_id INT DEFAULT NULL,

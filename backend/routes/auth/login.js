@@ -1,7 +1,7 @@
-const express                       = require('express');
-const router                        = express.Router();
-const { getPool, generateToken }    = require('../../server');
-const bcrypt                        = require('bcryptjs')
+const express = require('express');
+const router = express.Router();
+const { getPool, generateToken } = require('../../server');
+const bcrypt = require('bcryptjs')
 
 router.post('/login', async (req, res) => {
     try {

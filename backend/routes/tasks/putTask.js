@@ -5,9 +5,12 @@ const { authenticateToken } = require('../../middlewares/auth');
 
 router.put('/:id', authenticateToken, async (req, res) => {
     const id = Number(req.params.id);
-    const { title, description, dueTime, status } = req.body;
+    const { title, description, dueTime, status, priority } = req.body;
 
-    if (!title && !description && !dueTime && !status) {
+    console.log('[*] PUT /todos/:id - ID:', id);
+    console.log('[*] PUT /todos/:id - Body:', { title, description, dueTime, status, priority });
+
+    if (!title && !description && !dueTime && !status && !priority) {
         return res.status(400).json({
             success: false,
             message: 'No fields to update'
@@ -17,7 +20,6 @@ router.put('/:id', authenticateToken, async (req, res) => {
     try {
         const pool = getPool();
 
-        // Construire la requête dynamiquement pour ne mettre à jour que les champs fournis
         const updates = [];
         const values = [];
 
@@ -37,6 +39,10 @@ router.put('/:id', authenticateToken, async (req, res) => {
             updates.push('status = ?');
             values.push(status);
         }
+        if (priority !== undefined) {
+            updates.push('priority = ?');
+            values.push(priority);
+        }
 
         values.push(id);
 
@@ -44,6 +50,8 @@ router.put('/:id', authenticateToken, async (req, res) => {
             `UPDATE todo SET ${updates.join(', ')} WHERE id = ?`,
             values
         );
+
+        console.log('[*] Update result:', result);
 
         if (result.affectedRows === 0) {
             return res.status(404).json({

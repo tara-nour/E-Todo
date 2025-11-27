@@ -1,17 +1,51 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
-const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, onDeleteTask }) => {
+const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, onDeleteTask, onUpdateTaskPriority }) => {
     const [newTaskText, setNewTaskText] = useState("");
+    const [newTaskPriority, setNewTaskPriority] = useState("normal");
     const [isAddingTask, setIsAddingTask] = useState(false);
+    const [editingPriorityTaskId, setEditingPriorityTaskId] = useState(null);
+    const dropdownRef = useRef(null);
+
+    const priorityConfig = {
+        low: { label: 'Basse', color: 'bg-gray-500 dark:bg-gray-600' },
+        normal: { label: 'Normale', color: 'bg-blue-500 dark:bg-blue-600' },
+        high: { label: 'Haute', color: 'bg-orange-500 dark:bg-orange-600' },
+        urgent: { label: 'Urgente', color: 'bg-red-500 dark:bg-red-600' }
+    };
 
     const handleAddTask = (e) => {
         e.preventDefault();
         if (newTaskText.trim()) {
-            onAddTask(cardId, newTaskText);
+            onAddTask(cardId, newTaskText, newTaskPriority);
             setNewTaskText("");
+            setNewTaskPriority("normal");
             setIsAddingTask(false);
         }
     };
+
+    const handlePriorityChange = async (taskId, newPriority) => {
+        setEditingPriorityTaskId(null);
+        if (onUpdateTaskPriority) {
+            await onUpdateTaskPriority(cardId, taskId, newPriority);
+        }
+    };
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setEditingPriorityTaskId(null);
+            }
+        };
+
+        if (editingPriorityTaskId !== null) {
+            document.addEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [editingPriorityTaskId]);
 
     return (
         <div className="apple-card bg-white dark:bg-neutral-800 p-5 hover:shadow-lg dark:hover:shadow-neutral-900/50 transition-all duration-200 w-full border border-gray-200 dark:border-neutral-700 flex flex-col min-h-[200px]">
@@ -41,9 +75,46 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                             onChange={() => onToggleTask(cardId, task.id)}
                             className="mt-0.5 h-4 w-4 rounded border-gray-300 dark:border-neutral-600 text-blue-600 dark:text-blue-500 focus:ring-blue-500 dark:focus:ring-blue-400 cursor-pointer bg-white dark:bg-neutral-700"
                         />
-                        <span className={`flex-1 text-[15px] leading-relaxed ${task.completed ? 'line-through text-gray-400 dark:text-neutral-500' : 'text-gray-700 dark:text-neutral-300'}`}>
-                            {task.text}
-                        </span>
+                        <div className="flex-1 flex items-center gap-2 nth-last-3:mb-10">
+                            <span className={`flex-1 text-[15px] leading-relaxed ${task.completed ? 'line-through text-gray-400 dark:text-neutral-500' : 'text-gray-700 dark:text-neutral-300'}`}>
+                                {task.text}
+                            </span>
+                            {task.priority && (
+                                <div className="relative" ref={editingPriorityTaskId === task.id ? dropdownRef : null}>
+                                    {editingPriorityTaskId === task.id ? (
+                                        <div className="absolute right-0 top-0 z-20 bg-white dark:bg-neutral-800 rounded-lg shadow-xl border border-gray-200 dark:border-neutral-700 py-1 min-w-[130px] animate-fadeIn">
+                                            {Object.entries(priorityConfig).map(([key, config]) => (
+                                                <button
+                                                    key={key}
+                                                    onClick={() => handlePriorityChange(task.id, key)}
+                                                    className={`w-full text-left px-3 py-2 text-xs font-medium transition-colors flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-neutral-700 first:rounded-t-lg last:rounded-b-lg ${
+                                                        task.priority === key ? 'bg-blue-50 dark:bg-blue-900/20' : ''
+                                                    }`}
+                                                >
+                                                    <span className={`w-2.5 h-2.5 rounded-full ${config.color} shadow-sm`}></span>
+                                                    <span className="text-gray-900 dark:text-neutral-50">{config.label}</span>
+                                                    {task.priority === key && (
+                                                        <svg className="ml-auto h-3 w-3 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                                        </svg>
+                                                    )}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <button
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setEditingPriorityTaskId(task.id);
+                                            }}
+                                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-white cursor-pointer hover:opacity-80 hover:shadow-md transition-all ${priorityConfig[task.priority]?.color || priorityConfig.normal.color}`}
+                                        >
+                                            {priorityConfig[task.priority]?.label || priorityConfig.normal.label}
+                                        </button>
+                                    )}
+                                </div>
+                            )}
+                        </div>
                         <button
                             onClick={() => onDeleteTask(cardId, task.id)}
                             className="opacity-0 group-hover:opacity-100 text-gray-400 dark:text-neutral-500 hover:text-red-500 dark:hover:text-red-400 transition-all duration-200 rounded p-0.5 hover:bg-red-50 dark:hover:bg-red-900/30"
@@ -57,7 +128,7 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                 ))}
             </div>
 
-            <div className="mt-auto pt-4 border-t border-gray-200 dark:border-neutral-700">
+            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-neutral-700">
                 {isAddingTask ? (
                     <form onSubmit={handleAddTask}>
                         <input
@@ -68,6 +139,16 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                             className="apple-input w-full px-3 py-2 text-sm border border-gray-300 dark:border-neutral-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 mb-2 bg-white dark:bg-neutral-700 text-gray-900 dark:text-neutral-50 placeholder-gray-400 dark:placeholder-neutral-500"
                             autoFocus
                         />
+                        <select
+                            value={newTaskPriority}
+                            onChange={(e) => setNewTaskPriority(e.target.value)}
+                            className="apple-input w-full px-3 py-2 text-sm border border-gray-300 dark:border-neutral-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 mb-2 bg-white dark:bg-neutral-700 text-gray-900 dark:text-neutral-50"
+                        >
+                            <option value="low">Basse</option>
+                            <option value="normal">Normale</option>
+                            <option value="high">Haute</option>
+                            <option value="urgent">Urgente</option>
+                        </select>
                         <div className="flex gap-2">
                             <button
                                 type="submit"
@@ -80,6 +161,7 @@ const Card = ({ cardId, title, tasks = [], onDelete, onAddTask, onToggleTask, on
                                 onClick={() => {
                                     setIsAddingTask(false);
                                     setNewTaskText("");
+                                    setNewTaskPriority("normal");
                                 }}
                                 className="apple-button flex-1 bg-gray-200 dark:bg-neutral-700 text-gray-700 dark:text-neutral-200 py-1.5 px-3 text-sm hover:bg-gray-300 dark:hover:bg-neutral-600 transition-colors"
                             >
