@@ -6,12 +6,14 @@ import { useNavigate } from "react-router-dom";
 import { setAuthData } from "../../utils/auth";
 import {toast, ToastContainer} from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useTheme } from "../../context/ThemeContext";
 
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [step, setStep] = useState("email");
     const navigate = useNavigate();
+    const { darkMode } = useTheme();
 
     const handleContinue = (e) => {
         e.preventDefault();
@@ -42,8 +44,8 @@ const Login = () => {
 
             if (data.success) {
                 setAuthData(data.token, data.userId);
-                navigate('/dashboard');
-                toast.success("login réussie!");
+                toast.success("Login réussie!");
+                setTimeout(() => navigate('/dashboard'), 500);
             } else {
                 alert('err: ' + data.message);
             }
@@ -68,9 +70,9 @@ const Login = () => {
                     Sign in with Trellux Account
                 </h1>
 
-                {/* Forms Container with Slide Animation */}
+                {/* Forms Container */}
                 <div className="relative h-[200px] mb-4">
-                    {/* Email Form */}
+                    {/* Email */}
                     <AuthFormStep isActive={step === "email"} direction="left">
                         <form onSubmit={handleContinue} className="space-y-4">
                             <AuthInput
@@ -117,7 +119,7 @@ const Login = () => {
                     </AuthFormStep>
                 </div>
 
-                {/* Footer Links - Always visible */}
+                {/* Footer Links */}
                 <div className="flex flex-col items-center gap-4 text-[14px]">
                     <button type="button" className="text-[#06c] hover:underline dark:text-[#4DA3FF]">
                         Forgot Trellux ID or password?
@@ -129,6 +131,7 @@ const Login = () => {
                 <ToastContainer
                     position="top-right"
                     pauseOnHover
+                    theme={darkMode ? "dark" : "light"}
                 />
             </div>
         </section>

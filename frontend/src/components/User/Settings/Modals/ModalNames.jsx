@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { userService } from '../../../../services/user/userService';
+import { toast } from "react-toastify";
 
 const ModalNames = ({ isOpen, onClose, user, setUser }) => {
     const [firstname, setFirstname] = useState(user?.firstname || '');
@@ -16,9 +17,11 @@ const ModalNames = ({ isOpen, onClose, user, setUser }) => {
                 firstname,
                 name: lastname
             });
+            toast.success('Nom modifié avec succès !');
             onClose();
         } catch (err) {
             console.log('[!] Erreur dans la mise à jour des infos.', err);
+            toast.error('Erreur lors de la mise à jour du nom.');
         }
     };
 

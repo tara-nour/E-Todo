@@ -4,6 +4,7 @@ import AuthButton from "./shared/AuthButton";
 import { useNavigate } from "react-router-dom";
 import {toast, ToastContainer} from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useTheme } from "../../context/ThemeContext";
 
 const Register = () => {
     const [firstName, setFirstName] = useState('');
@@ -14,6 +15,7 @@ const Register = () => {
     const [region, setRegion] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
     const navigate = useNavigate();
+    const { darkMode } = useTheme();
 
     const submitAndSend = async (e) => {
         e.preventDefault();
@@ -35,8 +37,8 @@ const Register = () => {
             // console.log('Réponse backend:', data);
 
             if(data.success) {
-                alert('Inscription réussie !');
-                navigate('/login');
+                toast.success('Inscription réussie !');
+                setTimeout(() => navigate('/login'), 500);
             } else {
                 toast.error('Erreur : ' + data.message);
             }
@@ -123,7 +125,7 @@ const Register = () => {
                 <ToastContainer
                     position="top-right"
                     pauseOnHover
-                    theme="dark"
+                    theme={darkMode ? "dark" : "light"}
                  />
             </div>
         </section>

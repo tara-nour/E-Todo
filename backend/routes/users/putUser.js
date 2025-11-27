@@ -23,7 +23,6 @@ router.put('/:id', authenticateToken, async (req, res) => {
             });
         }
 
-        // Construire la requête dynamiquement selon les champs fournis
         const updates = [];
         const values = [];
 
@@ -40,10 +39,8 @@ router.put('/:id', authenticateToken, async (req, res) => {
             values.push(firstname);
         }
         if (password !== undefined && password !== null && password !== '') {
-            console.log('[DEBUG] Hashage du mot de passe...');
             const salt = await bcrypt.genSalt(10);
             const hashedPassword = await bcrypt.hash(password, salt);
-            console.log('[DEBUG] Mot de passe hashé:', hashedPassword.substring(0, 20) + '...');
             updates.push('password = ?');
             values.push(hashedPassword);
         }
@@ -65,7 +62,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
             values
         );
 
-        console.log(`${userId} maj`);
+        // console.log(`${userId} maj`);
         return res.json({
             success: true,
             message: '[*] Utilisateur mis à jour avec succès'

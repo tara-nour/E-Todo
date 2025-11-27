@@ -1,22 +1,43 @@
 import { useState } from "react";
 import { userService } from '../../../../services/user/userService';
+import { toast } from "react-toastify";
 
 const ModalEmails = ({ isOpen, onClose, user, setUser }) => {
     const [email, setEmail] = useState(user?.email || '');
+    const [error, setError] = useState('');
 
     if (!isOpen) return null;
 
+    const validateEmail = (email) => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (!email.trim()) {
+            setError('L\'adresse email est requise');
+            return;
+        }
+
+        if (!validateEmail(email)) {
+            setError('Veuillez entrer une adresse email valide');
+            return;
+        }
+
         try {
             await userService.putEmail(user.id, email);
             setUser({
                 ...user,
                 email
             });
+            toast.success('Email modifié avec succès !');
+            setError('');
             onClose();
         } catch (err) {
             console.log('[!] Erreur dans la mise à jour de l\'email.', err);
+            toast.error('Erreur lors de la mise à jour de l\'email');
         }
     }
     return (
@@ -39,12 +60,20 @@ const ModalEmails = ({ isOpen, onClose, user, setUser }) => {
 
                         <div className="space-y-3">
                             <input
-                                type="text"
+                                type="email"
                                 value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                onChange={(e) => {
+                                    setEmail(e.target.value);
+                                    setError('');
+                                }}
                                 placeholder="Nouvelle adresse mail"
                                 className="w-full px-4 py-3 bg-white/80 dark:bg-white/10 backdrop-blur-sm rounded-xl text-[15px] text-black dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 border-0 focus:outline-none focus:bg-white dark:focus:bg-white/5 shadow-sm"
                             />
+                            {error && (
+                                <p className="text-[13px] text-red-500 dark:text-red-400 font-medium">
+                                    {error}
+                                </p>
+                            )}
                         </div>
                     </div>
 

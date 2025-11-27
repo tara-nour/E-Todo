@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { userService } from '../../../../services/user/userService';
+import { toast } from "react-toastify";
 
 const ModalPassword = ({ isOpen, onClose, user, setUser }) => {
     const [password, setPassword] = useState('');
@@ -20,9 +21,11 @@ const ModalPassword = ({ isOpen, onClose, user, setUser }) => {
         }
         try {
             await userService.putPassword(user.id, password);
+            toast.success('Mot de passe modifié avec succès !');
             onClose();
         } catch (err) {
             console.log('[!] Erreur dans la mise à jour du \'password.', err);
+            toast.error('Erreur lors de la mise à jour du mot de passe');
         }
     }
     return (

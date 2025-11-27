@@ -21,15 +21,17 @@ import ModalNames from "./Modals/ModalNames"
 import ModalEmails from "./Modals/ModalEmail";
 import ModalPassword from "./Modals/ModalPassword";
 import {useTheme} from "../../../hooks/useTheme";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Settings = () => {
-    const navigate = useNavigate();   
+    const navigate = useNavigate();
     const [emailNotifications, setEmailNotifications]   = useState(false);
     const [darkMode, setDarkMode]                       = useTheme();
     const [user, setUser]                               = useState(null);
     const [isModalNameOpen, setModalNameOpen]           = useState(false);
     const [isModalMailOpen, setModalMailOpen]           = useState(false);
-    const [isModalPasswordOpen, setModalPasswordOpen]           = useState(false);
+    const [isModalPasswordOpen, setModalPasswordOpen]   = useState(false);
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -257,6 +259,19 @@ const Settings = () => {
       onClose={() => setModalPasswordOpen(false)}
       user={user}
       setUser={setUser}
+    />
+
+    <ToastContainer
+      position="top-right"
+      autoClose={3000}
+      hideProgressBar={false}
+      newestOnTop
+      closeOnClick
+      rtl={false}
+      pauseOnFocusLoss
+      draggable
+      pauseOnHover
+      theme={darkMode ? "dark" : "light"}
     />
 
     </div>
