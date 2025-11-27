@@ -5,51 +5,52 @@ const notifyAuthChange = () => {
 };
 
 export const onAuthChange = (callback) => {
-  window.addEventListener(auth_status_evt, callback);
-  return () => window.removeEventListener(auth_status_evt, callback);
+    window.addEventListener(auth_status_evt, callback);
+    return () => window.removeEventListener(auth_status_evt, callback);
 };
 
 export const isLoggedIn = () => {
-  const token = localStorage.getItem("token");
-  const userId = localStorage.getItem("userId");
-  return !!(token && userId);
-};
-
-export const getToken = () => {
-  return localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+    return !!userId;
 };
 
 export const getUserId = () => {
-  return localStorage.getItem("userId");
+    return localStorage.getItem("userId");
 };
 
 export const setAuthData = (token, userId) => {
-  localStorage.setItem("token", token);
-  localStorage.setItem("userId", userId);
-  notifyAuthChange();
+    localStorage.setItem("userId", userId);
+    notifyAuthChange();
 };
 
-export const logout = () => {
-  localStorage.removeItem("token");
+export const logout = async () => {
+  try {
+    await fetch('http://localhost:3000/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include'
+    });
+  } catch (err) {
+    console.error('Logout error:', err);
+  }
+
   localStorage.removeItem("userId");
   notifyAuthChange();
 };
 
 export const fetchUserData = async () => {
-    const token = localStorage.getItem("token");
     const userId = localStorage.getItem("userId");
 
-    if (!token) {
-        console.warn('[!] Tentative de fetchUserData sans token');
+    if (!userId) {
+        console.warn('[!] Tentative de fetchUserData sans userId');
         return null;
     }
 
     try {
         const res = await fetch(`http://localhost:3000/api/users/${userId}`, {
             method: 'GET',
+            credentials: 'include',
             headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            'Content-Type': 'application/json'
             }
     });
 

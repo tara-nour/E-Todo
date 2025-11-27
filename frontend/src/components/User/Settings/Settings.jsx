@@ -33,10 +33,9 @@ const Settings = () => {
 
     useEffect(() => {
         const fetchUserData = async () => {
-        const token = localStorage.getItem("token");
         const userId = localStorage.getItem("userId");
 
-        if (!token) {
+        if (!userId) {
             alert('Non connecté');
             navigate('/');
             return;
@@ -45,9 +44,9 @@ const Settings = () => {
         try {
             const res = await fetch(`http://localhost:3000/api/users/${userId}`, {
             method: 'GET',
+            credentials: 'include',
             headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
+                'Content-Type': 'application/json'
             }
             });
 

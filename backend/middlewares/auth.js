@@ -1,16 +1,18 @@
 const jwt = require('jsonwebtoken');
 
 function authenticateToken(req, res, next) {
-    const authHeader = req.headers['authorization'];
 
-    if (!authHeader) {
-        return res.status(401).json({
-            success: false,
-            message: 'Missing Authorization header'
-        });
-    }
+    // Méthode pas http-only:
+    // const authHeader = req.headers['authorization'];
+    // if (!authHeader) {
+    //     return res.status(401).json({
+    //         success: false,
+    //         message: 'Missing auth header'
+    //     });
+    // }
+    // const token = authHeader.split(' ')[1];
 
-    const token = authHeader.split(' ')[1];
+    const token = req.cookies.authToken;
 
     if (!token) {
         return res.status(401).json({

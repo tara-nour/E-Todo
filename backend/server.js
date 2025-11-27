@@ -5,11 +5,16 @@ const express       = require('express');
 const cors          = require('cors');
 const mysql         = require('mysql2/promise');
 const jwt           = require('jsonwebtoken');
-const bcrypt        = require('bcryptjs');
+const cookieParser  = require('cookie-parser')
 const app           = express();
 
-app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:8080',
+    credentials: true
+}));
+
 app.use(express.json());
+app.use(cookieParser());
 
 const dbConfig = {
     host: process.env.DB_HOST,
@@ -88,8 +93,6 @@ async function initDatabase() {
             );
         `);
 
-
-
     } catch (err) {
         console.log("[!] Database init error :", err);
         process.exit(1);
@@ -99,6 +102,7 @@ async function initDatabase() {
 function getPool() {
     return pool;
 }
+
 module.exports = { getPool, generateToken };
 
 async function selectUser() {
@@ -116,7 +120,7 @@ app.get('/', (req, res) => {
     res.send('Its database here');
 });
 
-//  test 
+// test 
 app.get('/test', async (req, res) => {
     try {
         const users = await selectUser();

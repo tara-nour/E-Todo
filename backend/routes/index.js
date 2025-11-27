@@ -4,6 +4,7 @@ const router = express.Router();
 // Auth routes
 router.use('/auth', require('./auth/register'));
 router.use('/auth', require('./auth/login'));
+router.use('/auth', require('./auth/logout'));
 
 // Todo routes
 router.use('/todos', require('./tasks/getTask'));
