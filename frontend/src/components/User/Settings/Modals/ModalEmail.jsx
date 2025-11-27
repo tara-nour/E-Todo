@@ -9,7 +9,7 @@ const ModalEmails = ({ isOpen, onClose, user, setUser }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await userService.updateEmail(user.id, email);
+            await userService.putEmail(user.id, email);
             setUser({
                 ...user,
                 email

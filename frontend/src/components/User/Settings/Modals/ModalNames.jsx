@@ -10,7 +10,7 @@ const ModalNames = ({ isOpen, onClose, user, setUser }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await userService.updateProfile(user.id, firstname, lastname);
+            await userService.putProfile(user.id, firstname, lastname);
             setUser({
                 ...user,
                 firstname,

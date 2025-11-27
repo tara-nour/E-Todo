@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const { getPool } = require('../../server');
 const { authenticateToken } = require('../../middlewares/auth');
+const bcrypt = require('bcryptjs');
 
 router.put('/:id', authenticateToken, async (req, res) => {
     try {
@@ -38,9 +39,13 @@ router.put('/:id', authenticateToken, async (req, res) => {
             updates.push('firstname = ?');
             values.push(firstname);
         }
-        if (password !== undefined && password !== null) {
+        if (password !== undefined && password !== null && password !== '') {
+            console.log('[DEBUG] Hashage du mot de passe...');
+            const salt = await bcrypt.genSalt(10);
+            const hashedPassword = await bcrypt.hash(password, salt);
+            console.log('[DEBUG] Mot de passe hashé:', hashedPassword.substring(0, 20) + '...');
             updates.push('password = ?');
-            values.push(password);
+            values.push(hashedPassword);
         }
 
         if (updates.length === 0) {

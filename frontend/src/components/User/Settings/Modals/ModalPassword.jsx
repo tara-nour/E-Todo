@@ -1,22 +1,28 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { userService } from '../../../../services/user/userService';
 
 const ModalPassword = ({ isOpen, onClose, user, setUser }) => {
-    const [password, setPassword] = useState(user?.password || '');
+    const [password, setPassword] = useState('');
+
+    useEffect(() => {
+        if (isOpen) {
+            setPassword('');
+        }
+    }, [isOpen]);
 
     if (!isOpen) return null;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!password.trim()) {
+            console.log('[!] Le mot de passe ne peut pas être vide');
+            return;
+        }
         try {
-            await userService.updatepassword(user.id, password);
-            setUser({
-                ...user,
-                password
-            });
+            await userService.putPassword(user.id, password);
             onClose();
         } catch (err) {
-            console.log('[!] Erreur dans la mise à jour de l\'password.', err);
+            console.log('[!] Erreur dans la mise à jour du \'password.', err);
         }
     }
     return (
@@ -39,7 +45,7 @@ const ModalPassword = ({ isOpen, onClose, user, setUser }) => {
 
                         <div className="space-y-3">
                             <input
-                                type="text"
+                                type="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Nouveau mot de passe"

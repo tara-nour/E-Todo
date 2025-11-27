@@ -16,7 +16,7 @@ router.use('/todos', require('./tasks/getTasksByProject'));
 // User routes
 router.use('/users', require('./users/getUser'));
 router.use('/users', require('./users/getUserTasks'));
-router.use('/users', require('./users/updateUser'));
+router.use('/users', require('./users/putUser'));
 router.use('/users', require('./users/deleteUser'));
 
 // Project routes
